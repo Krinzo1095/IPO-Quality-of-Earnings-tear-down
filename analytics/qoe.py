@@ -17,6 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "extractor"))
 from filing_notes import Q1_FY27, SOURCE_URL, as_dict  # noqa: E402
 
+sys.path.insert(0, str(ROOT / "databook"))
+from build_databook import PEER_SOURCE, PEERS, SWARA_PRICE_NOW  # noqa: E402
+
 OUT = ROOT / "output"
 SITE_DATA = ROOT / "web" / "public" / "data" / "swara.json"
 YEARS = ["FY24", "FY25", "FY26"]
@@ -298,6 +301,8 @@ def build():
                       valuation_high=valuation(IPO["price_high"]), valuation_low=valuation(IPO["price_low"])),
         flags=flags,
         cases=cases,
+        peers=dict(source=PEER_SOURCE, price_now=SWARA_PRICE_NOW, price_now_date="15 Dec 2026",
+                   rows=[dict(name=n, ev_ebitda=e, pe=pe, gross_margin=g, why=w) for n, e, pe, g, w in PEERS]),
         stub=stub,
         statements=dict(profit_and_loss=statement_rows(pl), balance_sheet=statement_rows(bs), cash_flow=statement_rows(cf)),
     )

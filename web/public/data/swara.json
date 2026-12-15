@@ -703,6 +703,48 @@
    }
   }
  },
+ "peers": {
+  "source": "Yahoo Finance trailing multiples (enterpriseToEbitda, trailingPE, grossMargins), retrieved 15 Dec 2026",
+  "price_now": 91.51,
+  "price_now_date": "15 Dec 2026",
+  "rows": [
+   {
+    "name": "Procter & Gamble Hygiene and Health Care",
+    "ev_ebitda": 19.83,
+    "pe": 28.27,
+    "gross_margin": 0.6148,
+    "why": "Closest category (feminine hygiene, sells Pampers), but debt-free MNC brand"
+   },
+   {
+    "name": "Honasa Consumer (Mamaearth)",
+    "ev_ebitda": 53.72,
+    "pe": 60.7,
+    "gross_margin": 0.6953,
+    "why": "Baby and personal care brand, digital-first, asset-light"
+   },
+   {
+    "name": "Dabur India",
+    "ev_ebitda": 26.44,
+    "pe": 34.8,
+    "gross_margin": 0.4763,
+    "why": "Diversified FMCG with baby care, large and cash-rich"
+   },
+   {
+    "name": "Marico",
+    "ev_ebitda": 47.59,
+    "pe": 61.38,
+    "gross_margin": 0.454,
+    "why": "Personal care brands, priced for growth"
+   },
+   {
+    "name": "Colgate-Palmolive (India)",
+    "ev_ebitda": 23.81,
+    "pe": 34.27,
+    "gross_margin": 0.6907,
+    "why": "Mature, debt-free personal care"
+   }
+  ]
+ },
  "stub": {
   "label": "Q1 FY27 (three months to 30 June 2026)",
   "revenue": 3228.84,
