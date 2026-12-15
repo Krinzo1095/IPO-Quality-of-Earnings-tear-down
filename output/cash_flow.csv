@@ -1,0 +1,59 @@
+statement,line_item,note,FY26,FY25,FY24,pdf_page
+cash_flow,Restated profit before tax,,1220.2,1020.49,1186.73,332
+cash_flow,Depreciation and amortization expense (refer note 37),,510.4,376.13,238.38,332
+cash_flow,Finance costs,,191.7,227.07,109.03,332
+cash_flow,Payment for Interest on lease liabilities (refer note 36),,5.4,3.5,1.75,332
+cash_flow,Interest income on fixed deposits designated as amortized cost (refer note 31),,-1.19,-0.45,-4.21,332
+cash_flow,Interest income on security deposit (refer note 31),,-2.28,-1.06,-0.59,332
+cash_flow,Interest income on income tax refund (refer note 31),,-1.27,0.0,-0.0,332
+cash_flow,Income from government grant (refer note 31),,-381.4,-150.26,-113.75,332
+cash_flow,Allowance for doubtful debts (refer note 38),,1.29,2.45,1.17,332
+cash_flow,Interest income on subsidy (refer note 31),,-26.98,0.0,-22.07,332
+cash_flow,Share based payment expense (refer note 35B),,3.42,0.0,0.0,332
+cash_flow,Liabilities/ provisions written back to the extent no longer required (refer note 31),,-0.43,0.0,-0.31,332
+cash_flow,Operating profit before working capital changes,,1518.86,1477.87,1396.13,332
+cash_flow,Increase in inventories,,15.92,-438.86,-634.36,332
+cash_flow,Increase in trade receivables,,-97.69,-494.41,-159.52,332
+cash_flow,Increase in other current assets,,-205.46,-162.86,-3.49,332
+cash_flow,(Increase)/decrease in other non current assets,,-681.72,45.58,85.64,332
+cash_flow,Increase in other financials assets,,-287.06,-4.23,-224.35,332
+cash_flow,Increase in trade payables,,110.62,176.51,343.63,332
+cash_flow,Increase in other financial liabilities,,23.52,6.07,7.97,332
+cash_flow,Increase/(decrease) in other current liabilities,,-57.59,197.26,-91.72,332
+cash_flow,Increase in provision,,6.12,2.62,4.85,332
+cash_flow,Cash generated from operating activities,,345.52,805.55,724.78,332
+cash_flow,Income tax paid (net of refund),,-160.76,-191.91,-201.03,332
+cash_flow,Net cash flows generated from operating activities (A),,184.76,613.64,523.75,332
+cash_flow,"Payment for property, plant and equipment, capital work in progress and intangible assets",,-1569.72,-1422.78,-2283.98,332
+cash_flow,"Proceeds from sale of property, plant and equipment",,0.0,8.05,0.57,332
+cash_flow,Proceeds from redemption and investment in fixed deposits (net),,93.89,-100.01,48.37,332
+cash_flow,Receipt of government grant,,775.88,186.9,517.9,332
+cash_flow,Interest received,,2.51,0.4,6.06,332
+cash_flow,Loan (repaid)/given during the year (net),,-0.42,-0.11,11.28,332
+cash_flow,Net cash flow used in investing activities (B),,-697.86,-1327.55,-1699.8,332
+cash_flow,Repayment/proceeds from short term borrowings (net),,-55.83,553.78,195.42,332
+cash_flow,Proceeds from long term borrowings,,1370.51,1454.14,2066.72,332
+cash_flow,Repayment from long term borrowings,,-567.62,-1120.3,-1004.39,332
+cash_flow,Interest paid on borrowings,,-209.01,-167.21,-85.27,332
+cash_flow,Share issue expenses,,-2.83,0.0,0.0,332
+cash_flow,Payment for lease liabilities (refer note no. 7),,-5.32,-3.37,0.0,332
+cash_flow,Payment for interest on lease liabilities,,-5.4,-3.5,-1.75,332
+cash_flow,Issue of equity shares,,0.0,0.0,5.14,332
+cash_flow,Net cash flow generated from financing activities (C),,524.5,713.54,1175.87,332
+cash_flow,Net increase/decrease in cash and cash equivalents (A+B+C),,11.4,-0.37,-0.18,332
+cash_flow,Cash and cash equivalents at the beginning of the year,,0.1,0.47,0.65,332
+cash_flow,Cash acquired pursuant to business combination (refer note 53 (i)),,1.23,0.0,0.0,332
+cash_flow,Cash and cash equivalents at the end of the year,,12.73,0.1,0.47,332
+cash_flow,Cash in hand,,0.22,0.07,0.07,333
+cash_flow,Balances with bank in current accounts,,12.51,0.03,0.4,333
+cash_flow,Total cash and cash equivalent,,12.73,0.1,0.47,333
+cash_flow,Non-current borrowings,,1612.96,1429.87,500.53,333
+cash_flow,Current borrowings*,,1868.48,1163.95,835.54,333
+cash_flow,Lease liabilities,,56.19,17.46,17.16,333
+cash_flow,Interest accrued but not due on borrowings,,66.8,6.94,5.25,333
+cash_flow,Cash flows,,527.33,713.54,1170.73,333
+cash_flow,Non cash changes,,345.33,247.05,64.28,333
+cash_flow,Non-current borrowings,,2290.1,1612.96,1429.87,333
+cash_flow,Current borrowings*,,2091.02,1868.48,1163.95,333
+cash_flow,Lease liabilities,,50.87,56.19,17.46,333
+cash_flow,Interest accrued but not due on borrowings,,49.49,66.8,6.94,333

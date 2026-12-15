@@ -1,0 +1,11 @@
+# The filing PDF is 13 MB and public: download it instead (see README)
+data/*.pdf
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+venv/
+node_modules/
+web/dist/
+.DS_Store
+~$*.xlsx
