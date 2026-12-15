@@ -1,0 +1,1636 @@
+{
+ "meta": {
+  "company": "Swara Baby Products Limited",
+  "parent": "Brainbees Solutions (FirstCry)",
+  "source": "https://nsearchives.nseindia.com/corporate/Registration_02072026083806_DRHP.pdf",
+  "units": "Rs million",
+  "years": [
+   "FY24",
+   "FY25",
+   "FY26"
+  ],
+  "fy_note": "FY26 = 1 April 2025 to 31 March 2026",
+  "ipo": {
+   "price_low": 105,
+   "price_high": 111,
+   "pre_issue_shares": 244284747,
+   "fresh_issue_m": 5000.0,
+   "ofs_m": 3000.0,
+   "tax_rate": 0.2517
+  }
+ },
+ "summary": {
+  "revenue": {
+   "FY24": 7499.6,
+   "FY25": 9429.76,
+   "FY26": 11639.0
+  },
+  "cogs": {
+   "FY24": 5077.3,
+   "FY25": 6201.57,
+   "FY26": 8070.65
+  },
+  "gross_margin": {
+   "FY24": 2422.3,
+   "FY25": 3228.19,
+   "FY26": 3568.35
+  },
+  "employee": {
+   "FY24": 235.48,
+   "FY25": 317.97,
+   "FY26": 475.94
+  },
+  "other_expenses": {
+   "FY24": 817.39,
+   "FY25": 1449.92,
+   "FY26": 1650.13
+  },
+  "operating_ebitda": {
+   "FY24": 1369.43,
+   "FY25": 1460.3,
+   "FY26": 1442.28
+  },
+  "other_income": {
+   "FY24": 166.46,
+   "FY25": 166.89,
+   "FY26": 485.42
+  },
+  "reported_ebitda": {
+   "FY24": 1535.89,
+   "FY25": 1627.19,
+   "FY26": 1927.7
+  },
+  "depreciation": {
+   "FY24": 238.38,
+   "FY25": 376.13,
+   "FY26": 510.4
+  },
+  "finance_costs": {
+   "FY24": 110.78,
+   "FY25": 230.57,
+   "FY26": 197.1
+  },
+  "pbt": {
+   "FY24": 1186.73,
+   "FY25": 1020.49,
+   "FY26": 1220.2
+  },
+  "pat": {
+   "FY24": 939.71,
+   "FY25": 806.73,
+   "FY26": 955.89
+  },
+  "grant_income": {
+   "FY24": 113.75,
+   "FY25": 150.26,
+   "FY26": 381.4
+  }
+ },
+ "adjustments": [
+  {
+   "key": "interest",
+   "label": "Interest income",
+   "type": "Non-operating",
+   "on": true,
+   "page": 365,
+   "values": {
+    "FY24": -2.95,
+    "FY25": -1.51,
+    "FY26": -4.74
+   },
+   "why": "Finance income belongs below EBITDA, next to finance costs.",
+   "kid": "Money the bank paid Swara for keeping cash there. Nice, but it isn't from selling diapers."
+  },
+  {
+   "key": "subsidy_interest",
+   "label": "Interest on subsidy (earlier period)",
+   "type": "Out of period",
+   "on": true,
+   "page": 392,
+   "values": {
+    "FY24": -22.07,
+    "FY25": -0.0,
+    "FY26": -26.98
+   },
+   "why": "Note 55 says the FY26 amount relates to the previous period.",
+   "kid": "Last year's pocket money that arrived late. It shouldn't count as this year's earnings."
+  },
+  {
+   "key": "grant_unreceived",
+   "label": "Grant booked with no cash received",
+   "type": "Non-cash, at risk",
+   "on": true,
+   "page": 392,
+   "values": {
+    "FY24": -0.0,
+    "FY25": -0.0,
+    "FY26": -139.81
+   },
+   "why": "Rs 139.8m booked as income in FY26 though no amount of the Rs 591.5m sanction had been received.",
+   "kid": "Writing down a gift as 'received' when it hasn't arrived yet."
+  },
+  {
+   "key": "grant_pli",
+   "label": "PLI incentive amortised",
+   "type": "Government support",
+   "on": true,
+   "page": 392,
+   "values": {
+    "FY24": -0.0,
+    "FY25": -0.0,
+    "FY26": -63.96
+   },
+   "why": "Time-limited production incentive tied to targets. Some buyers keep it as operating; switch it off to do that.",
+   "kid": "A reward from the government for making lots of diapers. It stops after a few years."
+  },
+  {
+   "key": "grant_other",
+   "label": "Other government grant income",
+   "type": "Government support",
+   "on": true,
+   "page": 365,
+   "values": {
+    "FY24": -113.75,
+    "FY25": -150.26,
+    "FY26": -177.63
+   },
+   "why": "Mostly state capital subsidies spread over the life of the machines. Not cash from customers.",
+   "kid": "Help from the state to buy machines, counted a little each year. Customers didn't pay it."
+  },
+  {
+   "key": "rent",
+   "label": "Rental income from Brainbees",
+   "type": "Non-core, related party",
+   "on": true,
+   "page": 365,
+   "values": {
+    "FY24": -0.0,
+    "FY25": -0.0,
+    "FY26": -54.43
+   },
+   "why": "Rent from the parent company is not part of making and selling diapers.",
+   "kid": "Swara rented space to its own parent. That's rent, not lemonade sales."
+  },
+  {
+   "key": "fx",
+   "label": "Foreign exchange gains and losses",
+   "type": "Judgement",
+   "on": false,
+   "page": 367,
+   "values": {
+    "FY24": -20.59,
+    "FY25": -9.26,
+    "FY26": 7.01
+   },
+   "why": "Off by default: about 40% of purchases are imported, so currency moves are part of the business.",
+   "kid": "Prices change when you buy from other countries. Since Swara buys a lot abroad, we keep this in."
+  },
+  {
+   "key": "one_offs",
+   "label": "Other one-off income",
+   "type": "Non-recurring",
+   "on": true,
+   "page": 365,
+   "values": {
+    "FY24": -7.1,
+    "FY25": -5.86,
+    "FY26": -17.87
+   },
+   "why": "Insurance claims, write-backs and miscellaneous items that don't repeat.",
+   "kid": "Coins found under the sofa. Nice, but don't expect them every year."
+  },
+  {
+   "key": "esop",
+   "label": "Add back share-based pay",
+   "type": "Non-cash",
+   "on": false,
+   "page": 366,
+   "values": {
+    "FY24": 0.0,
+    "FY25": 0.0,
+    "FY26": 3.42
+   },
+   "why": "Off by default to stay conservative: staff cost is real even if the parent pays it.",
+   "kid": "Workers were paid partly in shares. It's still pay, so we leave it in."
+  },
+  {
+   "key": "proforma_ka",
+   "label": "Pro forma: full year of K.A. Enterprises",
+   "type": "Pro forma",
+   "on": false,
+   "page": 388,
+   "values": {
+    "FY24": 0.0,
+    "FY25": 0.0,
+    "FY26": 26.36
+   },
+   "why": "Off by default: the filing gives profit before tax, not EBITDA, so this is only a proxy.",
+   "kid": "Swara bought another stand in December. This guesses what a full year together would look like."
+  }
+ ],
+ "net_debt": {
+  "borrowings": {
+   "FY24": 2600.76,
+   "FY25": 3548.24,
+   "FY26": 4430.61
+  },
+  "cash": {
+   "FY24": 0.77,
+   "FY25": 100.41,
+   "FY26": 42.72
+  },
+  "reported": {
+   "FY24": 2599.99,
+   "FY25": 3447.83,
+   "FY26": 4387.89
+  },
+  "brainbees_loans": {
+   "FY24": 984.69,
+   "FY25": 950.0,
+   "FY26": 950.0
+  },
+  "items": [
+   {
+    "key": "leases",
+    "label": "Lease liabilities",
+    "on": true,
+    "values": {
+     "FY24": 17.46,
+     "FY25": 56.19,
+     "FY26": 50.87
+    },
+    "why": "Fixed payments, like a loan."
+   },
+   {
+    "key": "capex_creditors",
+    "label": "Unpaid capex creditors",
+    "on": true,
+    "values": {
+     "FY24": 219.47,
+     "FY25": 199.1,
+     "FY26": 152.75
+    },
+    "why": "Owed for machines already in use."
+   },
+   {
+    "key": "employee",
+    "label": "Employee provisions",
+    "on": true,
+    "values": {
+     "FY24": 9.84,
+     "FY25": 13.79,
+     "FY26": 23.78
+    },
+    "why": "Gratuity and leave owed to staff."
+   },
+   {
+    "key": "tax",
+    "label": "Current tax payable",
+    "on": true,
+    "values": {
+     "FY24": 26.62,
+     "FY25": 7.63,
+     "FY26": 3.38
+    },
+    "why": "Tax due to the government."
+   },
+   {
+    "key": "epcg",
+    "label": "EPCG customs duty at risk",
+    "on": true,
+    "values": {
+     "FY24": 0.0,
+     "FY25": 0.0,
+     "FY26": 239.68
+    },
+    "why": "Rs 239.7m duty saved must be repaid if a Rs 4.5bn export obligation isn't met. Exports are Rs 175m a year."
+   },
+   {
+    "key": "grant_receivable",
+    "label": "Less: grants receivable",
+    "on": false,
+    "values": {
+     "FY24": -262.84,
+     "FY25": -244.2,
+     "FY26": -547.44
+    },
+    "why": "Only cash-like if the state actually pays."
+   }
+  ]
+ },
+ "working_capital": {
+  "receivables": {
+   "FY24": 557.14,
+   "FY25": 1049.1,
+   "FY26": 1366.92
+  },
+  "inventories": {
+   "FY24": 1795.85,
+   "FY25": 2234.74,
+   "FY26": 2350.98
+  },
+  "payables": {
+   "FY24": 918.67,
+   "FY25": 1095.18,
+   "FY26": 1532.3
+  },
+  "advances": {
+   "FY24": 17.42,
+   "FY25": 202.27,
+   "FY26": 234.77
+  },
+  "nwc": {
+   "FY24": 1416.9,
+   "FY25": 1986.39,
+   "FY26": 1950.83
+  },
+  "dso": {
+   "FY24": 27.1,
+   "FY25": 40.6,
+   "FY26": 42.9
+  },
+  "dio": {
+   "FY24": 129.1,
+   "FY25": 131.5,
+   "FY26": 106.3
+  },
+  "dpo": {
+   "FY24": 66.0,
+   "FY25": 64.5,
+   "FY26": 69.3
+  }
+ },
+ "cash": {
+  "cfo": {
+   "FY24": 523.75,
+   "FY25": 613.64,
+   "FY26": 184.76
+  },
+  "capex": {
+   "FY24": -2283.98,
+   "FY25": -1422.78,
+   "FY26": -1569.72
+  },
+  "grants_received": {
+   "FY24": 517.9,
+   "FY25": 186.9,
+   "FY26": 775.88
+  },
+  "fcf": {
+   "FY24": -1760.23,
+   "FY25": -809.14,
+   "FY26": -1384.96
+  }
+ },
+ "revenue": {
+  "brainbees": {
+   "FY24": 2115.85,
+   "FY25": 2233.36,
+   "FY26": 2634.61
+  },
+  "other_related": {
+   "FY24": 95.2,
+   "FY25": 146.76,
+   "FY26": 360.26
+  },
+  "unrelated": {
+   "FY24": 5288.55,
+   "FY25": 7049.64,
+   "FY26": 8644.13
+  },
+  "top3": {
+   "FY24": 3647.78,
+   "FY25": 4708.98,
+   "FY26": 4598.71
+  },
+  "exports": {
+   "FY24": 16.62,
+   "FY25": 110.11,
+   "FY26": 174.62
+  },
+  "discounts": {
+   "FY24": 175.02,
+   "FY25": 445.71,
+   "FY26": 488.66
+  },
+  "gross": {
+   "FY24": 7674.68,
+   "FY25": 9875.47,
+   "FY26": 12130.12
+  }
+ },
+ "related_parties": {
+  "udit_pay": {
+   "FY24": 9.88,
+   "FY25": 11.0,
+   "FY26": 48.48
+  },
+  "alok_pay": {
+   "FY24": 28.8,
+   "FY25": 31.5,
+   "FY26": 36.23
+  },
+  "bb_interest": {
+   "FY24": 57.29,
+   "FY25": 76.0,
+   "FY26": 76.0
+  },
+  "bb_rent": {
+   "FY24": 0.0,
+   "FY25": 0.0,
+   "FY26": 54.98
+  },
+  "kairos_purchases": {
+   "FY24": 0.0,
+   "FY25": 232.12,
+   "FY26": 310.97
+  },
+  "ka_sales": {
+   "FY24": 85.42,
+   "FY25": 85.7,
+   "FY26": 314.15
+  }
+ },
+ "contingencies": {
+  "export_obligation": {
+   "FY24": 2752.35,
+   "FY25": 3695.66,
+   "FY26": 4472.66
+  },
+  "capital_commitments": {
+   "FY24": 336.59,
+   "FY25": 45.64,
+   "FY26": 1079.66
+  },
+  "deferred_grants": {
+   "FY24": 621.21,
+   "FY25": 657.85,
+   "FY26": 1351.32
+  }
+ },
+ "defaults": {
+  "adjusted_ebitda": {
+   "FY24": 1390.02,
+   "FY25": 1469.56,
+   "FY26": 1442.28
+  },
+  "adjusted_pat": {
+   "FY24": 830.56,
+   "FY25": 688.78,
+   "FY26": 592.65
+  },
+  "adjusted_net_debt": {
+   "FY24": 2873.38,
+   "FY25": 3724.54,
+   "FY26": 4858.35
+  },
+  "valuation_high": {
+   "price": 111,
+   "market_value_m": 32115.606912,
+   "ev_reported_m": 31503.496912000002,
+   "ev_adjusted_m": 31973.956912,
+   "ev_ebitda_reported": 16.3425309498366,
+   "ev_ebitda_adjusted": 22.169035771140152,
+   "pe_reported": 33.59759691177855,
+   "pe_adjusted": 54.189817456136105
+  },
+  "valuation_low": {
+   "price": 105,
+   "market_value_m": 30649.89837,
+   "ev_reported_m": 30037.788369999995,
+   "ev_adjusted_m": 30508.24837,
+   "ev_ebitda_reported": 15.582190366758315,
+   "ev_ebitda_adjusted": 21.15279167013341,
+   "pe_reported": 32.0642525499796,
+   "pe_adjusted": 51.71667477032245
+  }
+ },
+ "flags": [
+  {
+   "label": "Other income as % of profit before tax",
+   "value": 0.3978,
+   "threshold": 0.2,
+   "op": ">",
+   "fmt": "pct",
+   "status": "red",
+   "why": "Profit that doesn't come from selling diapers."
+  },
+  {
+   "label": "Grant income as % of profit before tax",
+   "value": 0.3126,
+   "threshold": 0.15,
+   "op": ">",
+   "fmt": "pct",
+   "status": "red",
+   "why": "Subsidies end; customers' money doesn't."
+  },
+  {
+   "label": "Grant income booked with no cash received",
+   "value": 139.81,
+   "threshold": 0,
+   "op": ">",
+   "fmt": "inr_m",
+   "status": "red",
+   "why": "Income recognised on an expectation, not a receipt."
+  },
+  {
+   "label": "Parent (Brainbees) as % of revenue",
+   "value": 0.2264,
+   "threshold": 0.15,
+   "op": ">",
+   "fmt": "pct",
+   "status": "red",
+   "why": "Pricing may not be arm's length, and volume depends on one owner."
+  },
+  {
+   "label": "Top 3 customers as % of revenue",
+   "value": 0.3951,
+   "threshold": 0.3,
+   "op": ">",
+   "fmt": "pct",
+   "status": "red",
+   "why": "Losing one customer hurts a lot."
+  },
+  {
+   "label": "Operating cash flow / reported EBITDA",
+   "value": 0.0958,
+   "threshold": 0.6,
+   "op": "<",
+   "fmt": "pct",
+   "status": "red",
+   "why": "Profit isn't turning into cash."
+  },
+  {
+   "label": "Receivables over 6 months past due",
+   "value": 0.1155,
+   "threshold": 0.1,
+   "op": ">",
+   "fmt": "pct",
+   "status": "red",
+   "why": "Some may never be collected."
+  },
+  {
+   "label": "Rise in receivable days since FY24",
+   "value": 15.7511,
+   "threshold": 15,
+   "op": ">",
+   "fmt": "days",
+   "status": "red",
+   "why": "Customers taking longer to pay, or sales pushed in."
+  },
+  {
+   "label": "Adjusted net debt / adjusted EBITDA",
+   "value": 3.3685,
+   "threshold": 3,
+   "op": ">",
+   "fmt": "x",
+   "status": "red",
+   "why": "Leverage on repeatable profit."
+  },
+  {
+   "label": "Unfulfilled export obligation / annual exports",
+   "value": 25.6137,
+   "threshold": 10,
+   "op": ">",
+   "fmt": "x",
+   "status": "red",
+   "why": "Duty saved may have to be paid back with interest."
+  },
+  {
+   "label": "Pay growth for a director's relative",
+   "value": 3.4073,
+   "threshold": 1.0,
+   "op": ">",
+   "fmt": "pct",
+   "status": "red",
+   "why": "Pay that may not be at market rates."
+  },
+  {
+   "label": "Growth in revenue from unrelated customers",
+   "value": 0.2262,
+   "threshold": 0.1,
+   "op": "<",
+   "fmt": "pct",
+   "status": "ok",
+   "why": "Shows the business can grow without help from the family."
+  },
+  {
+   "label": "Rise in inventory days since FY24",
+   "value": -22.7767,
+   "threshold": 15,
+   "op": ">",
+   "fmt": "days",
+   "status": "ok",
+   "why": "Stock piling up can mean slowing sales."
+  },
+  {
+   "label": "Fall in gross margin since FY24",
+   "value": 0.0164,
+   "threshold": 0.03,
+   "op": ">",
+   "fmt": "pp",
+   "status": "ok",
+   "why": "Rising input costs or price pressure."
+  }
+ ],
+ "statements": {
+  "profit_and_loss": [
+   {
+    "item": "Revenue from operations",
+    "note": "30",
+    "page": 331,
+    "FY24": 7499.6,
+    "FY25": 9429.76,
+    "FY26": 11639.0
+   },
+   {
+    "item": "Other income",
+    "note": "31",
+    "page": 331,
+    "FY24": 166.46,
+    "FY25": 166.89,
+    "FY26": 485.42
+   },
+   {
+    "item": "Total income",
+    "note": "",
+    "page": 331,
+    "FY24": 7666.06,
+    "FY25": 9596.65,
+    "FY26": 12124.42
+   },
+   {
+    "item": "Cost of materials consumed",
+    "note": "32",
+    "page": 331,
+    "FY24": 5100.93,
+    "FY25": 6239.78,
+    "FY26": 8096.22
+   },
+   {
+    "item": "Purchase of stock-in-trade",
+    "note": "33",
+    "page": 331,
+    "FY24": 66.4,
+    "FY25": 27.31,
+    "FY26": 46.87
+   },
+   {
+    "item": "Changes in inventories of finished goods, stock-in-trade and work-in-progress",
+    "note": "34",
+    "page": 331,
+    "FY24": -90.03,
+    "FY25": -65.52,
+    "FY26": -72.44
+   },
+   {
+    "item": "(i) Employee benefit expense",
+    "note": "35A",
+    "page": 331,
+    "FY24": 235.48,
+    "FY25": 317.97,
+    "FY26": 472.52
+   },
+   {
+    "item": "(ii) Share based payment expense",
+    "note": "35B",
+    "page": 331,
+    "FY24": 0.0,
+    "FY25": 0.0,
+    "FY26": 3.42
+   },
+   {
+    "item": "Finance costs",
+    "note": "36",
+    "page": 331,
+    "FY24": 110.78,
+    "FY25": 230.57,
+    "FY26": 197.1
+   },
+   {
+    "item": "Depreciation and amortisation expenses",
+    "note": "37",
+    "page": 331,
+    "FY24": 238.38,
+    "FY25": 376.13,
+    "FY26": 510.4
+   },
+   {
+    "item": "Other expenses",
+    "note": "38",
+    "page": 331,
+    "FY24": 817.39,
+    "FY25": 1449.92,
+    "FY26": 1650.13
+   },
+   {
+    "item": "Total expenses",
+    "note": "",
+    "page": 331,
+    "FY24": 6479.33,
+    "FY25": 8576.16,
+    "FY26": 10904.22
+   },
+   {
+    "item": "Profit before tax",
+    "note": "",
+    "page": 331,
+    "FY24": 1186.73,
+    "FY25": 1020.49,
+    "FY26": 1220.2
+   },
+   {
+    "item": "Current tax",
+    "note": "39",
+    "page": 331,
+    "FY24": 195.81,
+    "FY25": 165.57,
+    "FY26": 172.82
+   },
+   {
+    "item": "Short/(excess) provision for tax pertaining to earlier years",
+    "note": "39",
+    "page": 331,
+    "FY24": 1.01,
+    "FY25": -0.81,
+    "FY26": 1.13
+   },
+   {
+    "item": "Deferred tax charge",
+    "note": "39",
+    "page": 331,
+    "FY24": 50.2,
+    "FY25": 49.0,
+    "FY26": 90.36
+   },
+   {
+    "item": "Total tax expense",
+    "note": "",
+    "page": 331,
+    "FY24": 247.02,
+    "FY25": 213.76,
+    "FY26": 264.31
+   },
+   {
+    "item": "Profit for the year",
+    "note": "",
+    "page": 331,
+    "FY24": 939.71,
+    "FY25": 806.73,
+    "FY26": 955.89
+   },
+   {
+    "item": "Re-measurement of post-employment benefit obligations",
+    "note": "",
+    "page": 331,
+    "FY24": -0.21,
+    "FY25": -1.33,
+    "FY26": -1.33
+   },
+   {
+    "item": "Income tax relating to items that will not be reclassified to profit or loss",
+    "note": "",
+    "page": 331,
+    "FY24": 0.04,
+    "FY25": 0.26,
+    "FY26": 0.33
+   },
+   {
+    "item": "Other comprehensive income/(loss) for the year, net of tax",
+    "note": "",
+    "page": 331,
+    "FY24": -0.17,
+    "FY25": -1.07,
+    "FY26": -1.0
+   },
+   {
+    "item": "Total comprehensive income for the year",
+    "note": "",
+    "page": 331,
+    "FY24": 939.54,
+    "FY25": 805.66,
+    "FY26": 954.89
+   },
+   {
+    "item": "Basic earnings per share",
+    "note": "40",
+    "page": 331,
+    "FY24": 4.35,
+    "FY25": 3.69,
+    "FY26": 4.24
+   },
+   {
+    "item": "Diluted earnings per share",
+    "note": "40",
+    "page": 331,
+    "FY24": 4.35,
+    "FY25": 3.69,
+    "FY26": 4.24
+   }
+  ],
+  "balance_sheet": [
+   {
+    "item": "Property, plant and equipment",
+    "note": "5A",
+    "page": 330,
+    "FY24": 4339.09,
+    "FY25": 5169.18,
+    "FY26": 6333.1
+   },
+   {
+    "item": "Capital work-in-progress",
+    "note": "5B",
+    "page": 330,
+    "FY24": 0.0,
+    "FY25": 8.72,
+    "FY26": 107.42
+   },
+   {
+    "item": "Right-of-use assets",
+    "note": "7",
+    "page": 330,
+    "FY24": 211.14,
+    "FY25": 422.8,
+    "FY26": 410.84
+   },
+   {
+    "item": "Goodwill",
+    "note": "5C",
+    "page": 330,
+    "FY24": 0.0,
+    "FY25": 0.0,
+    "FY26": 275.77
+   },
+   {
+    "item": "Other intangible assets",
+    "note": "6",
+    "page": 330,
+    "FY24": 0.4,
+    "FY25": 10.23,
+    "FY26": 248.09
+   },
+   {
+    "item": "Others financial assets",
+    "note": "8",
+    "page": 330,
+    "FY24": 286.58,
+    "FY25": 266.57,
+    "FY26": 574.29
+   },
+   {
+    "item": "Deferred tax assets (net)",
+    "note": "39",
+    "page": 330,
+    "FY24": 0.0,
+    "FY25": 0.0,
+    "FY26": 5.46
+   },
+   {
+    "item": "Income tax assets (net)",
+    "note": "9",
+    "page": 330,
+    "FY24": 12.77,
+    "FY25": 18.49,
+    "FY26": 0.04
+   },
+   {
+    "item": "Other non-current assets",
+    "note": "10",
+    "page": 330,
+    "FY24": 280.24,
+    "FY25": 234.66,
+    "FY26": 916.38
+   },
+   {
+    "item": "Total non-current assets",
+    "note": "",
+    "page": 330,
+    "FY24": 5130.22,
+    "FY25": 6130.65,
+    "FY26": 8871.39
+   },
+   {
+    "item": "Inventories",
+    "note": "11",
+    "page": 330,
+    "FY24": 1795.85,
+    "FY25": 2234.74,
+    "FY26": 2350.98
+   },
+   {
+    "item": "(i) Trade receivables",
+    "note": "12",
+    "page": 330,
+    "FY24": 557.14,
+    "FY25": 1049.1,
+    "FY26": 1366.92
+   },
+   {
+    "item": "(ii) Cash and cash equivalents",
+    "note": "13",
+    "page": 330,
+    "FY24": 0.47,
+    "FY25": 0.1,
+    "FY26": 12.73
+   },
+   {
+    "item": "(iii) Bank balances other than (ii) above",
+    "note": "14",
+    "page": 330,
+    "FY24": 0.3,
+    "FY25": 100.31,
+    "FY26": 29.99
+   },
+   {
+    "item": "(iv) Loans",
+    "note": "15",
+    "page": 330,
+    "FY24": 0.1,
+    "FY25": 0.21,
+    "FY26": 0.63
+   },
+   {
+    "item": "(v) Other financial assets",
+    "note": "16",
+    "page": 330,
+    "FY24": 160.2,
+    "FY25": 185.55,
+    "FY26": 511.72
+   },
+   {
+    "item": "Income tax assets (net)",
+    "note": "17",
+    "page": 330,
+    "FY24": 0.13,
+    "FY25": 2.56,
+    "FY26": 3.66
+   },
+   {
+    "item": "Other current assets",
+    "note": "18",
+    "page": 330,
+    "FY24": 157.05,
+    "FY25": 319.91,
+    "FY26": 533.95
+   },
+   {
+    "item": "Total current assets",
+    "note": "",
+    "page": 330,
+    "FY24": 2671.24,
+    "FY25": 3892.48,
+    "FY26": 4810.58
+   },
+   {
+    "item": "Total assets",
+    "note": "",
+    "page": 330,
+    "FY24": 7801.46,
+    "FY25": 10023.13,
+    "FY26": 13681.97
+   },
+   {
+    "item": "Equity share capital",
+    "note": "19",
+    "page": 330,
+    "FY24": 199.45,
+    "FY25": 199.45,
+    "FY26": 488.57
+   },
+   {
+    "item": "Instrument entirely equity in nature",
+    "note": "19",
+    "page": 330,
+    "FY24": 128.48,
+    "FY25": 128.48,
+    "FY26": 0.0
+   },
+   {
+    "item": "Other equity",
+    "note": "20",
+    "page": 330,
+    "FY24": 2865.63,
+    "FY25": 3671.29,
+    "FY26": 5043.58
+   },
+   {
+    "item": "Total equity",
+    "note": "",
+    "page": 330,
+    "FY24": 3193.56,
+    "FY25": 3999.22,
+    "FY26": 5532.15
+   },
+   {
+    "item": "(i) Borrowings",
+    "note": "21",
+    "page": 330,
+    "FY24": 1429.87,
+    "FY25": 1612.96,
+    "FY26": 2290.1
+   },
+   {
+    "item": "(ii) Lease liabilities",
+    "note": "7",
+    "page": 330,
+    "FY24": 16.75,
+    "FY25": 46.57,
+    "FY26": 41.29
+   },
+   {
+    "item": "(iii) Other financial liabilities",
+    "note": "22",
+    "page": 330,
+    "FY24": 0.0,
+    "FY25": 36.73,
+    "FY26": 0.0
+   },
+   {
+    "item": "Provisions",
+    "note": "23",
+    "page": 330,
+    "FY24": 7.53,
+    "FY25": 11.6,
+    "FY26": 18.62
+   },
+   {
+    "item": "Deferred tax liabilities (net)",
+    "note": "39",
+    "page": 330,
+    "FY24": 126.74,
+    "FY25": 175.47,
+    "FY26": 268.28
+   },
+   {
+    "item": "Other non-current liabilities",
+    "note": "24",
+    "page": 330,
+    "FY24": 541.15,
+    "FY25": 566.28,
+    "FY26": 1130.65
+   },
+   {
+    "item": "Total non-current liabilities",
+    "note": "",
+    "page": 330,
+    "FY24": 2122.04,
+    "FY25": 2449.61,
+    "FY26": 3748.94
+   },
+   {
+    "item": "(i) Borrowings",
+    "note": "25",
+    "page": 330,
+    "FY24": 1170.89,
+    "FY25": 1935.28,
+    "FY26": 2140.51
+   },
+   {
+    "item": "(ii) Lease liabilities",
+    "note": "7",
+    "page": 330,
+    "FY24": 0.71,
+    "FY25": 9.62,
+    "FY26": 9.58
+   },
+   {
+    "item": "total outstanding dues of micro enterprises and small enterprises",
+    "note": "",
+    "page": 330,
+    "FY24": 132.24,
+    "FY25": 95.49,
+    "FY26": 119.67
+   },
+   {
+    "item": "total outstanding dues of creditors other than micro enterprises and small",
+    "note": "",
+    "page": 330,
+    "FY24": 786.43,
+    "FY25": 999.69,
+    "FY26": 1412.63
+   },
+   {
+    "item": "(iv) Other financial liabilities",
+    "note": "27",
+    "page": 330,
+    "FY24": 248.86,
+    "FY25": 197.83,
+    "FY26": 214.05
+   },
+   {
+    "item": "Other current liabilities",
+    "note": "28",
+    "page": 330,
+    "FY24": 117.8,
+    "FY25": 326.57,
+    "FY26": 495.9
+   },
+   {
+    "item": "Provisions",
+    "note": "23",
+    "page": 330,
+    "FY24": 2.31,
+    "FY25": 2.19,
+    "FY26": 5.16
+   },
+   {
+    "item": "Current tax liability (net)",
+    "note": "29",
+    "page": 330,
+    "FY24": 26.62,
+    "FY25": 7.63,
+    "FY26": 3.38
+   },
+   {
+    "item": "Total current liabilities",
+    "note": "",
+    "page": 330,
+    "FY24": 2485.86,
+    "FY25": 3574.3,
+    "FY26": 4400.88
+   },
+   {
+    "item": "Total liabilities",
+    "note": "",
+    "page": 330,
+    "FY24": 4607.9,
+    "FY25": 6023.91,
+    "FY26": 8149.82
+   },
+   {
+    "item": "Total equity & liabilities",
+    "note": "",
+    "page": 330,
+    "FY24": 7801.46,
+    "FY25": 10023.13,
+    "FY26": 13681.97
+   }
+  ],
+  "cash_flow": [
+   {
+    "item": "Restated profit before tax",
+    "note": "",
+    "page": 332,
+    "FY24": 1186.73,
+    "FY25": 1020.49,
+    "FY26": 1220.2
+   },
+   {
+    "item": "Depreciation and amortization expense (refer note 37)",
+    "note": "",
+    "page": 332,
+    "FY24": 238.38,
+    "FY25": 376.13,
+    "FY26": 510.4
+   },
+   {
+    "item": "Finance costs",
+    "note": "",
+    "page": 332,
+    "FY24": 109.03,
+    "FY25": 227.07,
+    "FY26": 191.7
+   },
+   {
+    "item": "Payment for Interest on lease liabilities (refer note 36)",
+    "note": "",
+    "page": 332,
+    "FY24": 1.75,
+    "FY25": 3.5,
+    "FY26": 5.4
+   },
+   {
+    "item": "Interest income on fixed deposits designated as amortized cost (refer note 31)",
+    "note": "",
+    "page": 332,
+    "FY24": -4.21,
+    "FY25": -0.45,
+    "FY26": -1.19
+   },
+   {
+    "item": "Interest income on security deposit (refer note 31)",
+    "note": "",
+    "page": 332,
+    "FY24": -0.59,
+    "FY25": -1.06,
+    "FY26": -2.28
+   },
+   {
+    "item": "Interest income on income tax refund (refer note 31)",
+    "note": "",
+    "page": 332,
+    "FY24": -0.0,
+    "FY25": 0.0,
+    "FY26": -1.27
+   },
+   {
+    "item": "Income from government grant (refer note 31)",
+    "note": "",
+    "page": 332,
+    "FY24": -113.75,
+    "FY25": -150.26,
+    "FY26": -381.4
+   },
+   {
+    "item": "Allowance for doubtful debts (refer note 38)",
+    "note": "",
+    "page": 332,
+    "FY24": 1.17,
+    "FY25": 2.45,
+    "FY26": 1.29
+   },
+   {
+    "item": "Interest income on subsidy (refer note 31)",
+    "note": "",
+    "page": 332,
+    "FY24": -22.07,
+    "FY25": 0.0,
+    "FY26": -26.98
+   },
+   {
+    "item": "Share based payment expense (refer note 35B)",
+    "note": "",
+    "page": 332,
+    "FY24": 0.0,
+    "FY25": 0.0,
+    "FY26": 3.42
+   },
+   {
+    "item": "Liabilities/ provisions written back to the extent no longer required (refer note 31)",
+    "note": "",
+    "page": 332,
+    "FY24": -0.31,
+    "FY25": 0.0,
+    "FY26": -0.43
+   },
+   {
+    "item": "Operating profit before working capital changes",
+    "note": "",
+    "page": 332,
+    "FY24": 1396.13,
+    "FY25": 1477.87,
+    "FY26": 1518.86
+   },
+   {
+    "item": "Increase in inventories",
+    "note": "",
+    "page": 332,
+    "FY24": -634.36,
+    "FY25": -438.86,
+    "FY26": 15.92
+   },
+   {
+    "item": "Increase in trade receivables",
+    "note": "",
+    "page": 332,
+    "FY24": -159.52,
+    "FY25": -494.41,
+    "FY26": -97.69
+   },
+   {
+    "item": "Increase in other current assets",
+    "note": "",
+    "page": 332,
+    "FY24": -3.49,
+    "FY25": -162.86,
+    "FY26": -205.46
+   },
+   {
+    "item": "(Increase)/decrease in other non current assets",
+    "note": "",
+    "page": 332,
+    "FY24": 85.64,
+    "FY25": 45.58,
+    "FY26": -681.72
+   },
+   {
+    "item": "Increase in other financials assets",
+    "note": "",
+    "page": 332,
+    "FY24": -224.35,
+    "FY25": -4.23,
+    "FY26": -287.06
+   },
+   {
+    "item": "Increase in trade payables",
+    "note": "",
+    "page": 332,
+    "FY24": 343.63,
+    "FY25": 176.51,
+    "FY26": 110.62
+   },
+   {
+    "item": "Increase in other financial liabilities",
+    "note": "",
+    "page": 332,
+    "FY24": 7.97,
+    "FY25": 6.07,
+    "FY26": 23.52
+   },
+   {
+    "item": "Increase/(decrease) in other current liabilities",
+    "note": "",
+    "page": 332,
+    "FY24": -91.72,
+    "FY25": 197.26,
+    "FY26": -57.59
+   },
+   {
+    "item": "Increase in provision",
+    "note": "",
+    "page": 332,
+    "FY24": 4.85,
+    "FY25": 2.62,
+    "FY26": 6.12
+   },
+   {
+    "item": "Cash generated from operating activities",
+    "note": "",
+    "page": 332,
+    "FY24": 724.78,
+    "FY25": 805.55,
+    "FY26": 345.52
+   },
+   {
+    "item": "Income tax paid (net of refund)",
+    "note": "",
+    "page": 332,
+    "FY24": -201.03,
+    "FY25": -191.91,
+    "FY26": -160.76
+   },
+   {
+    "item": "Net cash flows generated from operating activities (A)",
+    "note": "",
+    "page": 332,
+    "FY24": 523.75,
+    "FY25": 613.64,
+    "FY26": 184.76
+   },
+   {
+    "item": "Payment for property, plant and equipment, capital work in progress and intangible assets",
+    "note": "",
+    "page": 332,
+    "FY24": -2283.98,
+    "FY25": -1422.78,
+    "FY26": -1569.72
+   },
+   {
+    "item": "Proceeds from sale of property, plant and equipment",
+    "note": "",
+    "page": 332,
+    "FY24": 0.57,
+    "FY25": 8.05,
+    "FY26": 0.0
+   },
+   {
+    "item": "Proceeds from redemption and investment in fixed deposits (net)",
+    "note": "",
+    "page": 332,
+    "FY24": 48.37,
+    "FY25": -100.01,
+    "FY26": 93.89
+   },
+   {
+    "item": "Receipt of government grant",
+    "note": "",
+    "page": 332,
+    "FY24": 517.9,
+    "FY25": 186.9,
+    "FY26": 775.88
+   },
+   {
+    "item": "Interest received",
+    "note": "",
+    "page": 332,
+    "FY24": 6.06,
+    "FY25": 0.4,
+    "FY26": 2.51
+   },
+   {
+    "item": "Loan (repaid)/given during the year (net)",
+    "note": "",
+    "page": 332,
+    "FY24": 11.28,
+    "FY25": -0.11,
+    "FY26": -0.42
+   },
+   {
+    "item": "Net cash flow used in investing activities (B)",
+    "note": "",
+    "page": 332,
+    "FY24": -1699.8,
+    "FY25": -1327.55,
+    "FY26": -697.86
+   },
+   {
+    "item": "Repayment/proceeds from short term borrowings (net)",
+    "note": "",
+    "page": 332,
+    "FY24": 195.42,
+    "FY25": 553.78,
+    "FY26": -55.83
+   },
+   {
+    "item": "Proceeds from long term borrowings",
+    "note": "",
+    "page": 332,
+    "FY24": 2066.72,
+    "FY25": 1454.14,
+    "FY26": 1370.51
+   },
+   {
+    "item": "Repayment from long term borrowings",
+    "note": "",
+    "page": 332,
+    "FY24": -1004.39,
+    "FY25": -1120.3,
+    "FY26": -567.62
+   },
+   {
+    "item": "Interest paid on borrowings",
+    "note": "",
+    "page": 332,
+    "FY24": -85.27,
+    "FY25": -167.21,
+    "FY26": -209.01
+   },
+   {
+    "item": "Share issue expenses",
+    "note": "",
+    "page": 332,
+    "FY24": 0.0,
+    "FY25": 0.0,
+    "FY26": -2.83
+   },
+   {
+    "item": "Payment for lease liabilities (refer note no. 7)",
+    "note": "",
+    "page": 332,
+    "FY24": 0.0,
+    "FY25": -3.37,
+    "FY26": -5.32
+   },
+   {
+    "item": "Payment for interest on lease liabilities",
+    "note": "",
+    "page": 332,
+    "FY24": -1.75,
+    "FY25": -3.5,
+    "FY26": -5.4
+   },
+   {
+    "item": "Issue of equity shares",
+    "note": "",
+    "page": 332,
+    "FY24": 5.14,
+    "FY25": 0.0,
+    "FY26": 0.0
+   },
+   {
+    "item": "Net cash flow generated from financing activities (C)",
+    "note": "",
+    "page": 332,
+    "FY24": 1175.87,
+    "FY25": 713.54,
+    "FY26": 524.5
+   },
+   {
+    "item": "Net increase/decrease in cash and cash equivalents (A+B+C)",
+    "note": "",
+    "page": 332,
+    "FY24": -0.18,
+    "FY25": -0.37,
+    "FY26": 11.4
+   },
+   {
+    "item": "Cash and cash equivalents at the beginning of the year",
+    "note": "",
+    "page": 332,
+    "FY24": 0.65,
+    "FY25": 0.47,
+    "FY26": 0.1
+   },
+   {
+    "item": "Cash acquired pursuant to business combination (refer note 53 (i))",
+    "note": "",
+    "page": 332,
+    "FY24": 0.0,
+    "FY25": 0.0,
+    "FY26": 1.23
+   },
+   {
+    "item": "Cash and cash equivalents at the end of the year",
+    "note": "",
+    "page": 332,
+    "FY24": 0.47,
+    "FY25": 0.1,
+    "FY26": 12.73
+   },
+   {
+    "item": "Cash in hand",
+    "note": "",
+    "page": 333,
+    "FY24": 0.07,
+    "FY25": 0.07,
+    "FY26": 0.22
+   },
+   {
+    "item": "Balances with bank in current accounts",
+    "note": "",
+    "page": 333,
+    "FY24": 0.4,
+    "FY25": 0.03,
+    "FY26": 12.51
+   },
+   {
+    "item": "Total cash and cash equivalent",
+    "note": "",
+    "page": 333,
+    "FY24": 0.47,
+    "FY25": 0.1,
+    "FY26": 12.73
+   },
+   {
+    "item": "Non-current borrowings",
+    "note": "",
+    "page": 333,
+    "FY24": 500.53,
+    "FY25": 1429.87,
+    "FY26": 1612.96
+   },
+   {
+    "item": "Current borrowings*",
+    "note": "",
+    "page": 333,
+    "FY24": 835.54,
+    "FY25": 1163.95,
+    "FY26": 1868.48
+   },
+   {
+    "item": "Lease liabilities",
+    "note": "",
+    "page": 333,
+    "FY24": 17.16,
+    "FY25": 17.46,
+    "FY26": 56.19
+   },
+   {
+    "item": "Interest accrued but not due on borrowings",
+    "note": "",
+    "page": 333,
+    "FY24": 5.25,
+    "FY25": 6.94,
+    "FY26": 66.8
+   },
+   {
+    "item": "Cash flows",
+    "note": "",
+    "page": 333,
+    "FY24": 1170.73,
+    "FY25": 713.54,
+    "FY26": 527.33
+   },
+   {
+    "item": "Non cash changes",
+    "note": "",
+    "page": 333,
+    "FY24": 64.28,
+    "FY25": 247.05,
+    "FY26": 345.33
+   },
+   {
+    "item": "Non-current borrowings",
+    "note": "",
+    "page": 333,
+    "FY24": 1429.87,
+    "FY25": 1612.96,
+    "FY26": 2290.1
+   },
+   {
+    "item": "Current borrowings*",
+    "note": "",
+    "page": 333,
+    "FY24": 1163.95,
+    "FY25": 1868.48,
+    "FY26": 2091.02
+   },
+   {
+    "item": "Lease liabilities",
+    "note": "",
+    "page": 333,
+    "FY24": 17.46,
+    "FY25": 56.19,
+    "FY26": 50.87
+   },
+   {
+    "item": "Interest accrued but not due on borrowings",
+    "note": "",
+    "page": 333,
+    "FY24": 6.94,
+    "FY25": 66.8,
+    "FY26": 49.49
+   }
+  ]
+ }
+}
