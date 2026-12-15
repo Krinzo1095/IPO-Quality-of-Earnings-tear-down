@@ -48,8 +48,15 @@ export const sections: Record<string, { title: string; lead: Copy }> = {
   statements: {
     title: "The statements, as filed",
     lead: {
-      pro: "Restated consolidated statements extracted from the DRHP by the Python extractor, with the PDF page for every line. Rs crore; FY = year to 31 March.",
-      kid: "The original report cards, copied straight from the 534-page document, with the page number so anyone can check.",
+      pro: "Restated consolidated statements extracted from the final prospectus (RHP, 26 Nov 2026) by the Python extractor, with the PDF page for every line. Rs crore; FY = year to 31 March.",
+      kid: "The original report cards, copied straight from the 510-page document, with the page number so anyone can check.",
+    },
+  },
+  quarter: {
+    title: "The latest quarter",
+    lead: {
+      pro: "The final prospectus added April to June 2026. Compare ratios, not amounts, because it is one quarter against a full year.",
+      kid: "The newest report card, for just three months. It shows whether the patterns got better or worse.",
     },
   },
   concepts: {
@@ -105,11 +112,12 @@ export const concepts: { term: string; pro: string; kid: string }[] = [
 ];
 
 export const questions: string[] = [
-  "Of the ₹38 Cr FY26 grant income, how much was received in cash, and when is the ₹59 Cr MPIDC grant expected? ₹14 Cr of it is already booked as income with nothing received.",
+  "Of the ₹38 Cr FY26 grant income, how much was received in cash? ₹14 Cr of MPIDC grant was booked with nothing received by March; ₹8.5 Cr arrived by June. When does the rest come?",
+  "Other income was 56% of profit before tax in April to June 2026, up from 40% in FY26. What does operating margin look like once grants taper?",
   "How are prices to Brainbees set? Please share the supply agreement and a price comparison with unrelated customers.",
   "Why did sales to M/s K.A. Enterprises, a director's firm, jump from ₹8.6 Cr to ₹31.4 Cr in FY26?",
   "Why did pay for Udit Alok Birla, a director's relative, rise from ₹1.1 Cr to ₹4.8 Cr?",
-  "How will a ₹447 Cr export obligation be met when exports are ₹17.5 Cr a year? The note shows both ₹447 Cr and ₹414 Cr. Which is right?",
-  "Why was FY26 operating cash flow only ₹18.5 Cr against reported EBITDA of ₹193 Cr?",
+  "How will a ₹447 Cr export obligation be met when exports are ₹17.5 Cr a year? ₹99.7 Cr of duty and interest is at stake.",
+  "Between the draft and final prospectus, FY26 operating cash flow moved from ₹18.5 Cr to ₹74.9 Cr because capital advances were reclassified. Why, and who approved it?",
   "Will the ₹95 Cr of Brainbees loans be repaid from IPO proceeds?",
 ];

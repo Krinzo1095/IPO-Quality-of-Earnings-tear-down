@@ -45,6 +45,7 @@ export interface Data {
     company: string;
     parent: string;
     source: string;
+    source_name: string;
     units: string;
     years: Year[];
     fy_note: string;
@@ -70,5 +71,29 @@ export interface Data {
   related_parties: Record<"udit_pay" | "alok_pay" | "bb_interest" | "bb_rent" | "kairos_purchases" | "ka_sales", ByYear>;
   contingencies: Record<"export_obligation" | "capital_commitments" | "deferred_grants", ByYear>;
   flags: Flag[];
+  cases: Record<"seller" | "middle" | "buyer", { label: string; why: string; on: string[]; adjusted_ebitda: ByYear }>;
+  peers: {
+    source: string;
+    price_now: number;
+    price_now_date: string;
+    rows: { name: string; ev_ebitda: number; pe: number; gross_margin: number; why: string }[];
+  };
+  stub: {
+    label: string;
+    revenue: number;
+    operating_ebitda: number;
+    other_income: number;
+    reported_ebitda: number;
+    pbt: number;
+    pat: number;
+    grant_income: number;
+    cfo: number;
+    operating_margin: number;
+    reported_margin: number;
+    oi_share_pbt: number;
+    grant_share_pbt: number;
+    epcg_obligation: number;
+    mpidc_cash_received: number;
+  };
   statements: Record<"profit_and_loss" | "balance_sheet" | "cash_flow", StatementRow[]>;
 }

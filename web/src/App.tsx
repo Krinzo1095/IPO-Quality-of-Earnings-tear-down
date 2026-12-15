@@ -12,6 +12,7 @@ const NAV = [
   ["cash", "Cash"],
   ["customers", "Customers"],
   ["debt", "Debt"],
+  ["quarter", "Q1 FY27"],
   ["flags", "Red flags"],
   ["statements", "Statements"],
   ["concepts", "Concepts"],
@@ -53,6 +54,14 @@ function Dashboard({ d }: { d: Data }) {
     setAdj(initialSwitches(d.adjustments));
     setDebt(initialSwitches(d.net_debt.items));
   };
+  const caseKeys = ["seller", "middle", "buyer"] as const;
+  const activeCase =
+    caseKeys.find((k) => d.adjustments.every((a) => adj[a.key] === d.cases[k].on.includes(a.key))) ?? "custom";
+  const applyCase = (k: string) => {
+    if (k === "custom") return;
+    const on = d.cases[k as (typeof caseKeys)[number]].on;
+    setAdj(Object.fromEntries(d.adjustments.map((a) => [a.key, on.includes(a.key)])));
+  };
 
   return (
     <>
@@ -77,7 +86,7 @@ function Dashboard({ d }: { d: Data }) {
 
       <main id="top">
         <section className="hero">
-          <p className="kicker">IPO quality-of-earnings teardown · DRHP, July 2026 · listed December 2026</p>
+          <p className="kicker">IPO quality-of-earnings teardown · final prospectus, 26 Nov 2026 · listed 9 Dec 2026</p>
           {mode === "pro" ? (
             <h1>
               Only <em>{pct(share, 0)}</em> of Swara's reported FY26 EBITDA comes from making and selling diapers.
@@ -108,8 +117,19 @@ function Dashboard({ d }: { d: Data }) {
         <Section id="bridge" n={1} mode={mode}>
           <div className="year-row">
             <Segmented label="Year" value={year} onChange={(v) => setYear(v as Year)} options={YEARS.map((y) => [y, y])} />
-            <span className="muted">FY26 = April 2025 to March 2026</span>
+            <Segmented
+              label="Case"
+              value={activeCase}
+              onChange={applyCase}
+              options={[["seller", "Light"], ["middle", "Middle"], ["buyer", "Strict (base)"], ...(activeCase === "custom" ? [["custom", "Yours"] as const] : [])]}
+            />
           </div>
+          <p className="caption case-note">
+            {activeCase === "custom"
+              ? "Your own mix of switches."
+              : `${d.cases[activeCase].label}: ${d.cases[activeCase].why}`}{" "}
+            FY26 adjusted EBITDA ranges from {cr(d.cases.buyer.adjusted_ebitda.FY26, 0)} (strict) to {cr(d.cases.seller.adjusted_ebitda.FY26, 0)} (light).
+          </p>
           <div className="bridge">
             <div className="card chart-card">
               <Waterfall
@@ -135,7 +155,7 @@ function Dashboard({ d }: { d: Data }) {
                   </div>
                   <div className="adj-meta">
                     <span className="tag">{a.type}</span>
-                    <a href={pdfPage(d.meta.source, a.page)} target="_blank" rel="noreferrer">DRHP p.{a.page}</a>
+                    <a href={pdfPage(d.meta.source, a.page)} target="_blank" rel="noreferrer" title={`Opens the prospectus PDF. If your browser doesn't jump, scroll to page ${a.page}.`}>RHP p.{a.page}</a>
                   </div>
                   <p>{mode === "pro" ? a.why : a.kid}</p>
                 </li>
@@ -152,14 +172,14 @@ function Dashboard({ d }: { d: Data }) {
             <input
               id="price"
               type="range"
-              min={d.meta.ipo.price_low}
+              min={90}
               max={d.meta.ipo.price_high}
               step={1}
               value={price}
               onChange={(e) => setPrice(Number(e.target.value))}
             />
             <div className="range-ends">
-              <span>₹{d.meta.ipo.price_low}</span>
+              <span>₹90</span>
               <span>Market value after IPO {cr(val.marketValue, 0)}</span>
               <span>₹{d.meta.ipo.price_high}</span>
             </div>
@@ -170,10 +190,35 @@ function Dashboard({ d }: { d: Data }) {
           </div>
           <p className="caption">
             {mode === "pro"
-              ? `On adjusted numbers you pay ${pct(val.evEbitdaAdjusted / val.evEbitdaReported - 1, 0)} more per rupee of EBITDA than the headline suggests. The DRHP says Swara has no listed peers, so the databook leaves a peer table for you to fill in.`
+              ? `On adjusted numbers you pay ${pct(val.evEbitdaAdjusted / val.evEbitdaReported - 1, 0)} more per rupee of EBITDA than the headline suggests. The IPO band was ₹${d.meta.ipo.price_low}-${d.meta.ipo.price_high}; the shares traded at ₹${d.peers.price_now} on ${d.peers.price_now_date}.`
               : `Same price tag, smaller real earnings. It's like paying ₹${val.evEbitdaAdjusted.toFixed(0)} for every ₹1 the stand really earns each year, instead of ₹${val.evEbitdaReported.toFixed(0)}.`}
             {price !== d.meta.ipo.price_high && ` At ₹${d.meta.ipo.price_high} it would be ${mult(val0.evEbitdaAdjusted)}.`}
           </p>
+          <div className="card table-card peers">
+            <h3>Loose peers: listed Indian personal-care companies</h3>
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Company</th><th className="num">EV / EBITDA</th><th className="num">P/E</th><th className="num">Gross margin</th></tr>
+                </thead>
+                <tbody>
+                  {d.peers.rows.map((p) => (
+                    <tr key={p.name} title={p.why}><td>{p.name}</td><td className="num">{mult(p.ev_ebitda)}</td><td className="num">{mult(p.pe)}</td><td className="num">{pct(p.gross_margin, 0)}</td></tr>
+                  ))}
+                  <tr className="total">
+                    <td>Swara at ₹{price}, adjusted</td><td className="num">{mult(val.evEbitdaAdjusted)}</td><td className="num">{mult(val.peAdjusted)}</td>
+                    <td className="num">{pct(d.summary.gross_margin.FY26 / d.summary.revenue.FY26, 0)}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="caption">
+              {mode === "pro"
+                ? "The prospectus says no listed company is truly comparable. These brands earn about twice Swara's gross margin, carry little debt and don't sell a quarter of their output to a parent, so a discount to their median is expected. "
+                : "These are bigger, richer cousins, not twins. Swara keeps less from each sale, so it should cost less per rupee of profit. "}
+              {d.peers.source}.
+            </p>
+          </div>
         </Section>
 
         <Section id="cash" n={3} mode={mode}>
@@ -194,6 +239,10 @@ function Dashboard({ d }: { d: Data }) {
             <Fact big={cr(-d.cash.capex.FY26, 0)} text="spent on capex in FY26, against operating cash of" small={cr(d.cash.cfo.FY26, 0)} />
             <Fact big={days(d.working_capital.dso.FY26)} text={`receivable days in FY26, up from ${days(d.working_capital.dso.FY24)} in FY24`} />
           </div>
+          <p className="caption">
+            The final prospectus restated FY26 operating cash flow from ₹18.5 Cr to {cr(d.cash.cfo.FY26)} by moving ₹56.4 Cr of capital advances
+            from operating to investing. Total cash didn't change, only where it is shown, but it is exactly the kind of change a diligence team asks about.
+          </p>
         </Section>
 
         <Section id="customers" n={4} mode={mode}>
@@ -243,7 +292,18 @@ function Dashboard({ d }: { d: Data }) {
           </div>
         </Section>
 
-        <Section id="flags" n={6} mode={mode}>
+        <Section id="quarter" n={6} mode={mode}>
+          <div className="facts">
+            <Fact big={pct(d.stub.operating_margin)} text={`operating EBITDA margin in April to June 2026, down from ${pct(d.summary.operating_ebitda.FY26 / d.summary.revenue.FY26)} in FY26 and ${pct(d.summary.operating_ebitda.FY24 / d.summary.revenue.FY24)} in FY24`} />
+            <Fact big={pct(d.stub.oi_share_pbt, 0)} text={`of the quarter's profit before tax was other income (${pct(d.summary.other_income.FY26 / d.summary.pbt.FY26, 0)} in FY26). Grants alone were ${pct(d.stub.grant_share_pbt, 0)}.`} />
+            <Fact big={cr(d.stub.mpidc_cash_received)} text="of the MPIDC grant arrived by June, against ₹14.0 Cr booked as FY26 income with no cash at the time" />
+          </div>
+          <p className="caption">
+            {d.stub.label}: revenue {cr(d.stub.revenue)}, reported EBITDA {cr(d.stub.reported_ebitda)}, operating EBITDA {cr(d.stub.operating_ebitda)}, operating cash flow {cr(d.stub.cfo)}. Source: RHP pages 361 to 363 and the grant table on page 443.
+          </p>
+        </Section>
+
+        <Section id="flags" n={7} mode={mode}>
           <div className="flags">
             {d.flags.map((f) => (
               <div key={f.label} className={`flag ${f.status}`}>
@@ -266,11 +326,11 @@ function Dashboard({ d }: { d: Data }) {
           </div>
         </Section>
 
-        <Section id="statements" n={7} mode={mode}>
+        <Section id="statements" n={8} mode={mode}>
           <Statements d={d} />
         </Section>
 
-        <Section id="concepts" n={8} mode={mode}>
+        <Section id="concepts" n={9} mode={mode}>
           <div className="concepts">
             {concepts.map((c) => (
               <div key={c.term} className="concept">
@@ -285,8 +345,9 @@ function Dashboard({ d }: { d: Data }) {
       <footer className="footer">
         <div>
           <p>
-            Source: <a href={d.meta.source} target="_blank" rel="noreferrer">Swara Baby Products DRHP</a>, restated consolidated financial
-            information, FY24 to FY26. Adjusted P/E applies a {pct(d.meta.ipo.tax_rate)} tax rate to adjustments. FY26 adjusted profit after tax at the
+            Source: <a href={d.meta.source} target="_blank" rel="noreferrer">Swara Baby Products {d.meta.source_name}</a>, restated consolidated
+            financial information, FY24 to FY26 and the quarter to June 2026. The project began on the July 2026 draft (DRHP); every number was
+            re-checked against the final prospectus. Adjusted P/E applies a {pct(d.meta.ipo.tax_rate)} tax rate to adjustments. FY26 adjusted profit after tax at the
             current switches: {cr(adjustedPat(d, adj, "FY26"))}.
           </p>
           <p className="muted">
@@ -432,7 +493,7 @@ function Statements({ d }: { d: Data }) {
           </tbody>
         </table>
       </div>
-      <p className="caption">₹ crore, except earnings per share in rupees. Click a page number to open that page of the filing.</p>
+      <p className="caption">₹ crore, except earnings per share in rupees. Click a page number to open the prospectus at that page (Chrome and Edge jump straight to it; in other browsers, scroll to the page shown).</p>
     </div>
   );
 }
