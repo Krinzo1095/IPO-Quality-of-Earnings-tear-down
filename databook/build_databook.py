@@ -25,7 +25,7 @@ from openpyxl.utils import get_column_letter
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "extractor"))
-from filing_notes import DRHP_URL, NOTES  # noqa: E402
+from filing_notes import NOTES, Q1_FY27, SOURCE_URL  # noqa: E402
 OUT_DIR = ROOT / "output"
 DATABOOK = ROOT / "databook" / "Swara_QoE_Databook.xlsx"
 
@@ -174,12 +174,23 @@ CF_KEYS = {  # substring of the filed label -> key
     "Payment for property, plant and equipment": "capex",
     "Receipt of government grant": "grant_receipt",
     "Net cash flow used in investing activities": "cfi",
-    "Net cash flow generated from financing activities": "cff",
+    "financing activities (C)": "cff",
     "Cash and cash equivalents at the end of the year": "closing_cash",
     "Proceeds from long term borrowings": "lt_borrow_in",
     "Repayment from long term borrowings": "lt_borrow_out",
     "Interest paid on borrowings": "interest_paid",
 }
+# Loose peers. One source, one date: Yahoo Finance trailing multiples, 15 Dec 2026.
+PEER_SOURCE = "Yahoo Finance trailing multiples (enterpriseToEbitda, trailingPE, grossMargins), retrieved 15 Dec 2026"
+PEERS = [  # name, EV/EBITDA, P/E, gross margin, why only loosely comparable
+    ("Procter & Gamble Hygiene and Health Care", 19.83, 28.27, 0.6148, "Closest category (feminine hygiene, sells Pampers), but debt-free MNC brand"),
+    ("Honasa Consumer (Mamaearth)", 53.72, 60.70, 0.6953, "Baby and personal care brand, digital-first, asset-light"),
+    ("Dabur India", 26.44, 34.80, 0.4763, "Diversified FMCG with baby care, large and cash-rich"),
+    ("Marico", 47.59, 61.38, 0.4540, "Personal care brands, priced for growth"),
+    ("Colgate-Palmolive (India)", 23.81, 34.27, 0.6907, "Mature, debt-free personal care"),
+]
+SWARA_PRICE_NOW = 91.51
+
 CF_TOTALS = {"cf_op_before_wc", "cf_cash_gen", "cfo", "cfi", "cff", "closing_cash"}
 
 def load_csv(name):
@@ -195,14 +206,14 @@ def build():
     assert len(bs) == len(BS_ROWS), f"Balance sheet has {len(bs)} lines, expected {len(BS_ROWS)}"
 
     cover = bk.sheet("Cover", "Swara Baby Products: quality-of-earnings databook",
-                     "Built from the DRHP's restated consolidated financials. Rs million unless stated. FY = year to 31 March.",
+                     "Built from the RHP's restated consolidated financials (26 Nov 2026). Rs million unless stated. FY = year to 31 March.",
                      widths=(28, 90, 12, 12, 12, 12, 12))
     dash = bk.sheet("Dashboard", "Dashboard: what the business really earns",
                     "Everything on this tab is a formula. Change switches on QoE_Bridge or Net_Debt, or the price on Valuation.")
 
     # ---- Source tabs ----
     def source_tab(name, title, df, keys, labels=None, totals=()):
-        ws = bk.sheet(name, title, f"As filed. Values in blue are typed from the extractor output. Source: DRHP, {DRHP_URL}")
+        ws = bk.sheet(name, title, f"As filed. Values in blue are typed from the extractor output. Source: RHP, {SOURCE_URL}")
         header(ws, 4)
         r = 5
         for i, row in df.iterrows():
@@ -225,7 +236,7 @@ def build():
     source_tab("Src_CF", "Source: restated cash flow", cf_main, cf_keys, totals=CF_TOTALS)
 
     ws = bk.sheet("Src_Notes", "Source: notes to the accounts",
-                  "Typed from the DRHP notes (blue). Each line cites its note and PDF page. Blank = not disclosed for that year.")
+                  "Typed from the RHP notes (blue). Each line cites its note and PDF page; extractor/verify_notes.py checks every one. Blank = not disclosed.")
     header(ws, 4)
     r = 5
     for item in NOTES:
@@ -368,7 +379,7 @@ def build():
     ws = bk.sheet("QoE_Bridge", "QoE bridge: reported EBITDA to adjusted EBITDA",
                   "Switch column: 1 = apply the adjustment, 0 = ignore it. Yellow cells are the judgement calls.",
                   widths=(52, 9, 16, 13, 13, 13, 70))
-    header(ws, 4, ("Adjustment", "Switch", "Type", "FY24", "FY25", "FY26", "Why (and where in the DRHP)"))
+    header(ws, 4, ("Adjustment", "Switch", "Type", "FY24", "FY25", "FY26", "Why (and where in the RHP)"))
     r = 5
     r = put_line(bk, ws, r, "q_rep", "Reported EBITDA (company definition)", formulas=f_all(lambda y: R("s_rep_ebitda", y)),
                  kind="link", bold=True, total=True)
@@ -376,19 +387,19 @@ def build():
     adjustments = [
         ("q_int", "Interest income", 1, "Non-operating",
          lambda y: f"-({R('n_int_fd', y)}+{R('n_int_secdep', y)}+{R('n_int_taxref', y)}+{R('n_int_rploan', y)})",
-         "Finance income belongs below EBITDA, next to finance costs. Note 31, p365"),
+         "Finance income belongs below EBITDA, next to finance costs. Note 31, p398"),
         ("q_sub", "Interest on subsidy (earlier period)", 1, "Out of period",
          lambda y: f"-{R('n_int_subsidy', y)}",
-         "Note 55 (p392) says the FY26 Rs 26.98m relates to the previous period"),
+         "Note 55 (p424) says the FY26 Rs 26.98m relates to the previous period"),
         ("q_grant_unrec", "Grant recognised with no cash received", 1, "Non-cash, at risk",
          lambda y: f"-{R('n_grant_unreceived', y)}",
-         "Rs 139.81m booked as income in FY26 though 'no amount has been received'. Note 55, p392"),
+         "Rs 139.81m booked as income in FY26 with nothing received by 31 March 2026; Rs 84.50m arrived by 30 June 2026. Note 55, p424"),
         ("q_grant_pli", "PLI incentive amortised", 1, "Government support",
          lambda y: f"-{R('n_grant_pli', y)}",
-         "Time-limited scheme tied to targets. Some buyers keep it as operating; switch off to treat it that way. Note 55, p392"),
+         "Time-limited scheme tied to targets. The middle case keeps it as operating; switch off to do that here. Note 55; grant table p443"),
         ("q_grant_other", "Other government grant income", 1, "Government support",
          lambda y: f"-({R('n_grant_income', y)}-{R('n_grant_unreceived', y)}-{R('n_grant_pli', y)})",
-         "Mostly capital grants spread over asset lives (state investment subsidies). Not cash from customers. Note 31, p365"),
+         "Mostly capital grants spread over asset lives (state investment subsidies). Not cash from customers. Note 31, p398"),
         ("q_rent", "Rental income from Brainbees", 1, "Non-core, related party",
          lambda y: f"-{R('n_rent_income', y)}",
          "A diaper maker earning rent from its parent is not core trading. Notes 31 and 42"),
@@ -397,13 +408,13 @@ def build():
          "Off by default: about 40% of purchases are imported, so FX is part of running the business. Notes 31 and 38"),
         ("q_other_oi", "Other one-off income (insurance, write-backs, misc.)", 1, "Non-recurring",
          lambda y: f"-({R('n_insurance', y)}+{R('n_written_back', y)}+{R('n_misc_income', y)})",
-         "Irregular items with no link to sales. Note 31, p365"),
+         "Irregular items with no link to sales. Note 31, p398"),
         ("q_esop", "Add back share-based payment (granted by parent)", 0, "Non-cash",
          lambda y: f"+{R('esop', y)}",
          "Off by default to stay conservative: staff cost is real even if the parent pays it. Note 35B"),
         ("q_pf_ka", "Pro forma: full year of K.A. Enterprises (Hygiene)", 0, "Pro forma",
          lambda y: f"+{R('n_ka_pf_pbt', y)}" if y == "FY26" else "0",
-         "Off by default: the filing gives profit before tax, not EBITDA, so this is only a proxy. Note 53, p388"),
+         "Off by default: the filing gives profit before tax, not EBITDA, so this is only a proxy. Note 53, p420"),
     ]
     for key, label, default, typ, expr, why in adjustments:
         ws.cell(row=r, column=1, value=label).font = F_BASE
@@ -422,6 +433,7 @@ def build():
         bk.rows[key] = (ws.title, r)
         r += 1
     last_adj = r - 1
+    adj_expr = {key: expr for key, _, _, _, expr, _ in adjustments}
     r = put_line(bk, ws, r, "q_total_adj", "Total adjustments",
                  formulas=f_all(lambda y: f"SUM({YC[y]}{first_adj}:{YC[y]}{last_adj})"), bold=True, total=True)
     r = put_line(bk, ws, r, "q_adj", "Adjusted EBITDA", formulas=f_all(lambda y: f"{bk.local('q_rep', y)}+{bk.local('q_total_adj', y)}"),
@@ -430,11 +442,29 @@ def build():
     r = put_line(bk, ws, r, "q_rep_margin", "  Reported EBITDA margin", formulas=f_all(lambda y: f"{bk.local('q_rep', y)}/{R('rev', y)}"), fmt=PCT)
     r = put_line(bk, ws, r, "q_gap_pct", "  Adjusted as % of reported", formulas=f_all(lambda y: f"{bk.local('q_adj', y)}/{bk.local('q_rep', y)}"), fmt=PCT, bold=True)
     r += 1
+    section(ws, r, "Three cases: how far could a reasonable person disagree? (fixed sets, not affected by the switches)"); r += 1
+    cases = [
+        ("q_case_light", "Light (seller's view): finance income, prior-period and one-offs only",
+         ["q_int", "q_sub", "q_other_oi"], "Grants and rent stay in EBITDA"),
+        ("q_case_mid", "Middle: also rent and capital grants; PLI kept as operating",
+         ["q_int", "q_sub", "q_other_oi", "q_rent", "q_grant_unrec", "q_grant_other"],
+         "PLI is paid per unit produced, so some buyers treat it as operating while the scheme runs"),
+        ("q_case_strict", "Strict (buyer's view, base case): all other income out",
+         ["q_int", "q_sub", "q_other_oi", "q_rent", "q_grant_unrec", "q_grant_other", "q_grant_pli"],
+         "Equals operating EBITDA. Matches the default switches above"),
+    ]
+    for key, label, keys, why in cases:
+        r = put_line(bk, ws, r, key, label,
+                     formulas=f_all(lambda y, keys=keys: f"{bk.local('q_rep', y)}" + "".join(f"+({adj_expr[k](y)})" for k in keys)),
+                     comment=why, bold=key == "q_case_strict")
+        r = put_line(bk, ws, r, key + "_pct", "  as % of reported",
+                     formulas=f_all(lambda y, key=key: f"{bk.local(key, y)}/{bk.local('q_rep', y)}"), fmt=PCT)
+    r += 1
     section(ws, r, "Adjusted profit after tax (for the P/E check)"); r += 1
     ws.cell(row=r, column=1, value="Tax rate applied to adjustments").font = F_BASE
-    tr = ws.cell(row=r, column=2, value=0.2517)
-    tr.font = F_INPUT; tr.fill = FILL_KEY; tr.number_format = PCT
-    ws.cell(row=r, column=7, value="Indian corporate rate under section 115BAA (22% + surcharge + cess). Assumption: change if needed").font = F_SUB
+    tr = ws.cell(row=r, column=2, value=0.25168)
+    tr.font = F_INPUT; tr.fill = FILL_KEY; tr.number_format = '0.000%'
+    ws.cell(row=r, column=7, value="Concessional rate the group uses: 22% + 10% surcharge + 4% cess = 25.168%. RHP p402 (Note 39 tax reconciliation) and p186").font = F_SUB
     bk.rows["q_tax_rate"] = (ws.title, r)
     r += 1
     r = put_line(bk, ws, r, "q_rep_pat", "Reported profit after tax", formulas=f_all(lambda y: R("pat", y)), kind="link")
@@ -476,11 +506,23 @@ def build():
     r = put_line(bk, ws, r, "w_vs_peg", "FY26 actual minus normalised (positive = more cash tied up than usual)",
                  formulas={"FY26": f"={bk.local('w_nwc','FY26')}-{bk.local('w_peg','FY26')}"}, bold=True,
                  comment="Only three year-ends: real FDD uses 12-24 month-ends. Ask management for monthly balances")
+    r = put_line(bk, ws, r, "w_q1_pct", "Sense check: 30 Jun 2026 working capital, % of Q1 revenue x 4",
+                 formulas={"FY26": "=Q1_FY27!D__Q1ROW__"}, fmt=PCT,
+                 comment="A fourth data point from the RHP's quarter. Annualising one quarter ignores seasonality, so it is shown, not averaged in")
+    r += 1
+    ws.cell(row=r, column=1, value="Limitation").font = F_BOLD
+    ws.cell(row=r, column=2, value=("A real peg averages 12-24 month-end balances to strip out seasonality and year-end "
+                                    "window dressing. Public filings give only year-ends (plus one quarter), so this peg is "
+                                    "indicative. A negative gap means the year-end looks leaner than usual: ask whether "
+                                    "supplier payments were held back.")).font = F_SUB
+    ws.merge_cells(start_row=r, start_column=2, end_row=r, end_column=7)
+    ws.cell(row=r, column=2).alignment = Alignment(wrap_text=True, vertical="top")
+    ws.row_dimensions[r].height = 42
 
     # ---- Net debt ----
     ws = bk.sheet("Net_Debt", "Net debt and debt-like items: what the company really owes",
                   "Switch column: 1 = count the item as debt. Balances at 31 March.", widths=(52, 9, 16, 13, 13, 13, 70))
-    header(ws, 4, ("Item", "Switch", "Type", "FY24", "FY25", "FY26", "Why (and where in the DRHP)"))
+    header(ws, 4, ("Item", "Switch", "Type", "FY24", "FY25", "FY26", "Why (and where in the RHP)"))
     r = 5
     section(ws, r, "Borrowings"); r += 1
     borrow_first = r
@@ -506,9 +548,12 @@ def build():
         ("d_emp", "Employee provisions (gratuity, leave)", 1, "Debt-like", lambda y: f"{R('nc_prov', y)}+{R('cur_prov', y)}",
          "Owed to staff, mostly unfunded. Note 23"),
         ("d_tax", "Current tax payable", 1, "Debt-like", lambda y: R("cur_tax_liab", y), "Note 29"),
-        ("d_epcg", "EPCG customs duty at risk", 1, "Contingent",
+        ("d_epcg", "EPCG customs duty at risk (whole group)", 1, "Contingent",
          lambda y: f"{R('n_epcg_duty', y)}" if y == "FY26" else "0",
-         "Duty saved Rs 239.68m must be repaid with interest if exports fall short. Exports are only Rs 175m a year against a Rs 4.5bn obligation. Notes 48 and 55"),
+         "Rs 734.49m of duty becomes payable if the Rs 4.47bn export obligation isn't met by FY28-FY32. Exports are Rs 175m a year. RHP risk-factor table p57 (at 30 Jun 2026)"),
+        ("d_epcg_int", "EPCG interest on top, if exports fall short", 0, "Worst case",
+         lambda y: f"{R('n_epcg_interest', y)}" if y == "FY26" else "0",
+         "Off by default: interest only bites if the obligation fails. Duty + interest = Rs 997.22m. RHP p57"),
         ("d_bb_adv", "Customer advance from Brainbees", 0, "Judgement", lambda y: R("n_rp_bb_advance", y),
          "Off by default: normal customer advance, already in working capital. Switch on if it is really funding from the parent"),
         ("d_grant_rec", "Less: government grants receivable", 0, "Cash-like",
@@ -547,7 +592,7 @@ def build():
                  formulas=f_all(lambda y: f"{R('n_def_grant_nc', y)}+{R('n_def_grant_c', y)}"),
                  comment="Future grant income already received or accrued. Refundable if conditions are breached. Notes 24 and 28")
     r = put_line(bk, ws, r, "d_guarantee", "Corporate guarantee for a subsidiary", formulas=f_all(lambda y: R("n_corp_guarantee", y)), kind="link",
-                 comment="Covers a group company's bank lines, which are already inside consolidated borrowings")
+                 comment="The RHP (p388) says the loans it covers are already group borrowings, so it is not a separate contingent liability")
 
     # ---- Cash conversion ----
     ws = bk.sheet("Cash_Conversion", "Cash conversion: does profit turn into cash?",
@@ -576,14 +621,16 @@ def build():
 
     # ---- Valuation ----
     ws = bk.sheet("Valuation", "Valuation cross-check: what you pay for reported vs adjusted profit",
-                  "Yellow cells are inputs. FY26 numbers. The DRHP says there are no listed peers (p59, p153).",
+                  "Yellow cells are inputs. FY26 numbers. The RHP says there are no listed peers with a comparable business (p175).",
                   widths=(52, 16, 16, 16, 16, 16, 60))
     r = 4
     inputs = [
-        ("v_price", "IPO price per share (Rs, top of the Rs 105-111 band)", 111, '#,##0', "ipoji.com IPO page (price band)"),
-        ("v_pre_shares", "Shares before the IPO", 244284747, '#,##0', "chittorgarh.com DRHP summary; check against the RHP"),
-        ("v_fresh", "Fresh issue (Rs million, new money to the company)", 5000, NUM, "Rs 500 crore fresh issue"),
-        ("v_ofs", "Offer for sale (Rs million, goes to selling shareholders)", 3000, NUM, "Rs 300 crore OFS, incl. Brainbees"),
+        ("v_price", "IPO price per share (Rs, top of the Rs 105-111 band)", 111, '#,##0',
+         "The RHP leaves the price blank. Band from the price-band announcement; the issue priced at Rs 111 and listed on 9 Dec 2026"),
+        ("v_pre_shares", "Shares before the IPO", 244284747, '#,##0', "RHP p90 (shares outstanding before the Offer)"),
+        ("v_fresh", "Fresh issue (Rs million, new money to the company)", 5000, NUM, "RHP cover page: up to Rs 5,000.00 million"),
+        ("v_ofs", "Offer for sale (Rs million, goes to selling shareholders)", 3000, NUM,
+         "RHP cover page: up to Rs 3,000.00 million (Brainbees and Anadya Bon Merchari LLP)"),
     ]
     for key, label, val, fmt, src in inputs:
         ws.cell(row=r, column=1, value=label).font = F_BASE
@@ -643,22 +690,34 @@ def build():
             ws.cell(row=r, column=col).font = F_BASE
         r += 1
     r += 1
-    section(ws, r, "Peers you choose (fill in): consumer and personal-care companies listed in India", ncols=6); r += 1
-    for i, lab in enumerate(["Company", "EV / EBITDA", "P/E", "Source and date"], start=1):
+    section(ws, r, "Loose peers: listed Indian personal-care companies (not true comparables)", ncols=6); r += 1
+    for i, lab in enumerate(["Company", "EV / EBITDA", "P/E", "Gross margin", "Why it is only a loose match"], start=1):
         c = ws.cell(row=r, column=i, value=lab); c.font = F_HEAD; c.fill = FILL_HEAD
     r += 1
     peer_first = r
-    for i in range(5):
-        ws.cell(row=r, column=1, value=f"Peer {i+1} (type a name)").font = F_INPUT
-        for col in (2, 3):
-            c = ws.cell(row=r, column=col); c.fill = FILL_KEY; c.number_format = MULT; c.font = F_INPUT
-        ws.cell(row=r, column=4).font = F_INPUT
+    for name, ev, pe, gm, why in PEERS:
+        ws.cell(row=r, column=1, value=name).font = F_INPUT
+        for col, v, f in ((2, ev, MULT), (3, pe, MULT), (4, gm, PCT)):
+            c = ws.cell(row=r, column=col, value=v); c.number_format = f; c.font = F_INPUT
+        ws.cell(row=r, column=5, value=why).font = F_SUB
         r += 1
     ws.cell(row=r, column=1, value="Peer median").font = F_BOLD
-    for col, L in ((2, "B"), (3, "C")):
-        c = ws.cell(row=r, column=col, value=f'=IF(COUNT({L}{peer_first}:{L}{r-1})=0,"",MEDIAN({L}{peer_first}:{L}{r-1}))')
-        c.number_format = MULT; c.font = F_BOLD
-    ws.cell(row=r, column=7, value="Format: 32.5 means 32.5x. Take multiples from one source on one date (e.g. screener.in), and note it.").font = F_SUB
+    for col, L in ((2, "B"), (3, "C"), (4, "D")):
+        c = ws.cell(row=r, column=col, value=f'=MEDIAN({L}{peer_first}:{L}{r-1})')
+        c.number_format = PCT if col == 4 else MULT; c.font = F_BOLD
+    ws.cell(row=r, column=7, value=PEER_SOURCE).font = F_SUB
+    bk.rows["v_peer_median"] = (ws.title, r)
+    r += 1
+    ws.cell(row=r, column=1, value="Swara at the IPO price (adjusted)").font = F_BOLD
+    for col, f in ((2, f"=C{bk.rows['v_ev_ebitda'][1]}"), (3, f"=C{bk.rows['v_pe'][1]}"), (4, f"={R('s_gm_pct','FY26')}")):
+        c = ws.cell(row=r, column=col, value=f); c.number_format = PCT if col == 4 else MULT; c.font = F_LINK
+    ws.cell(row=r, column=5, value=("Swara looks cheaper than the median, but it has roughly half the gross margin, real debt and "
+                                    "a quarter of sales to its parent. The RHP says no listed company is comparable (p175)")).font = F_SUB
+    r += 1
+    ws.cell(row=r, column=1, value="Swara market price, 15 Dec 2026 (Rs)").font = F_BASE
+    c = ws.cell(row=r, column=2, value=SWARA_PRICE_NOW); c.font = F_INPUT; c.number_format = '#,##0.00'
+    ws.cell(row=r, column=5, value="Yahoo Finance (SWARA.NS), 15 Dec 2026: about 18% below the Rs 111 issue price. Type it into B4 to re-run every multiple").font = F_SUB
+    bk.rows["v_price_now"] = (ws.title, r)
     bk.rows["v_peer_median"] = (ws.title, r)
 
     # ---- Flags ----
@@ -712,20 +771,115 @@ def build():
                                                            fill=PatternFill("solid", fgColor="FDE2E1"),
                                                            font=Font(name=FONT, bold=True, color="B42318")))
 
+    # ---- Q1 FY27 stub period (RHP only) ----
+    ws = bk.sheet("Q1_FY27", "Latest quarter: three months to 30 June 2026 (from the RHP)",
+                  "The final prospectus added this quarter. Blue = typed from the extractor's Q1 FY27 column. "
+                  "Column E is the full FY26 year for comparison: compare margins and ratios, not amounts.")
+    header(ws, 4, ("Line item", "Note", "PDF page", "Q1 FY27", "FY26 (year)", "", "Comment"))
+    Q = lambda df, label, nth=0: float(df[df["line_item"].str.lower() == label.lower()].iloc[nth]["Q1FY27"])
+
+    def q1_line(key, label, q_value, fy_formula, fmt=NUM, page="", bold=False, total=False, comment="", q_is_formula=False):
+        nonlocal r
+        ws.cell(row=r, column=1, value=label).font = F_BOLD if bold else F_BASE
+        if page != "":
+            ws.cell(row=r, column=3, value=page).alignment = Alignment(horizontal="center")
+        c = ws.cell(row=r, column=4, value=q_value)
+        c.font = Font(name=FONT, size=10, color="000000" if q_is_formula else "0000FF", bold=bold)
+        c.number_format = fmt
+        if fy_formula is not None:
+            e = ws.cell(row=r, column=5, value=fy_formula)
+            e.font = Font(name=FONT, size=10, color="008000", bold=bold)
+            e.number_format = fmt
+        if comment:
+            ws.cell(row=r, column=7, value=comment).font = F_SUB
+        if total:
+            for col in range(1, 8):
+                ws.cell(row=r, column=col).border = B_TOP
+                ws.cell(row=r, column=col).fill = FILL_TOTAL
+        bk.rows[key] = (ws.title, r)
+        r += 1
+        return r - 1
+
+    r = 5
+    L = lambda k: f"D{bk.rows[k][1]}"
+    section(ws, r, "Profit and loss"); r += 1
+    q1_line("q1_rev", "Revenue from operations", Q(pl, "Revenue from operations"), f"={R('rev','FY26')}", page=362)
+    q1_line("q1_cogs", "Cost of goods sold",
+            -(Q(pl, "Cost of materials consumed") + Q(pl, "Purchase of stock-in-trade") +
+              Q(pl, "Changes in inventories of finished goods, stock-in-trade and work-in-progress")),
+            f"={R('s_cogs','FY26')}", page=362)
+    q1_line("q1_emp", "Employee costs (incl. share-based pay)",
+            -(Q(pl, "(i) Employee benefit expense") + Q(pl, "(ii) Share based payment expense")), f"={R('s_emp','FY26')}", page=362)
+    q1_line("q1_oth", "Other expenses", -Q(pl, "Other expenses"), f"={R('s_oth','FY26')}", page=362)
+    q1_line("q1_op", "Operating EBITDA (before other income)", f"={L('q1_rev')}+{L('q1_cogs')}+{L('q1_emp')}+{L('q1_oth')}",
+            f"={R('s_op_ebitda','FY26')}", bold=True, total=True, q_is_formula=True)
+    q1_line("q1_op_m", "  Operating EBITDA margin", f"={L('q1_op')}/{L('q1_rev')}", f"={R('s_op_margin','FY26')}", fmt=PCT,
+            q_is_formula=True, comment="18.3% in FY24, 15.5% in FY25, 12.4% in FY26: still falling")
+    q1_line("q1_oi", "Other income", Q(pl, "Other income"), f"={R('oi','FY26')}", page=362)
+    q1_line("q1_grant", "  of which government grants", Q1_FY27["q1_grant_income"][3], f"={R('n_grant_income','FY26')}",
+            page=Q1_FY27["q1_grant_income"][2], comment="RHP grant table by scheme (TUFS, PLI, MPIDC)")
+    q1_line("q1_rep", "Reported EBITDA (company definition)", f"={L('q1_op')}+{L('q1_oi')}", f"={R('s_rep_ebitda','FY26')}",
+            bold=True, total=True, q_is_formula=True)
+    q1_line("q1_rep_m", "  Reported EBITDA margin", f"={L('q1_rep')}/{L('q1_rev')}", f"={R('s_rep_margin','FY26')}", fmt=PCT, q_is_formula=True)
+    q1_line("q1_dep", "Depreciation and amortisation", -Q(pl, "Depreciation and amortisation expenses"), f"={R('s_dep','FY26')}", page=362)
+    q1_line("q1_fin", "Finance costs", -Q(pl, "Finance costs"), f"={R('s_fin','FY26')}", page=362)
+    q1_line("q1_pbt", "Profit before tax", f"={L('q1_rep')}+{L('q1_dep')}+{L('q1_fin')}", f"={R('s_pbt','FY26')}",
+            bold=True, total=True, q_is_formula=True)
+    q1_line("q1_pbt_filed", "  Check: minus filed profit before tax", f"={L('q1_pbt')}-{Q(pl, 'Profit before tax')}", None,
+            q_is_formula=True, comment="Should be zero")
+    q1_line("q1_oi_pbt", "Other income as % of profit before tax", f"={L('q1_oi')}/{L('q1_pbt')}", f"={R('s_oi_pbt','FY26')}",
+            fmt=PCT, bold=True, q_is_formula=True, comment="14% in FY24, 40% in FY26, now above half")
+    q1_line("q1_grant_pbt", "Government grants as % of profit before tax", f"={L('q1_grant')}/{L('q1_pbt')}",
+            f"={R('s_grant_pbt','FY26')}", fmt=PCT, q_is_formula=True)
+    section(ws, r, "Cash"); r += 1
+    q1_line("q1_cfo", "Operating cash flow", Q(cf, "Net cash flows generated from operating activities (A)"), f"={R('cfo','FY26')}", page=363)
+    q1_line("q1_conv", "  Operating cash flow / reported EBITDA", f"={L('q1_cfo')}/{L('q1_rep')}", f"={R('c_conv_rep','FY26')}",
+            fmt=PCT, q_is_formula=True)
+    q1_line("q1_mpidc", "MPIDC grant cash received by 30 June 2026", Q1_FY27["q1_mpidc_received"][3], None,
+            page=Q1_FY27["q1_mpidc_received"][2], comment="Against Rs 139.81m booked as income in FY26 with no cash at the time")
+    section(ws, r, "Balance sheet at 30 June 2026"); r += 1
+    q1_line("q1_ar", "Trade receivables", Q(bs, "(i) Trade receivables"), f"={R('receivables','FY26')}", page=361)
+    q1_line("q1_inv", "Inventories", Q(bs, "Inventories"), f"={R('inventories','FY26')}", page=361)
+    q1_line("q1_ap", "Trade payables",
+            -(Q(bs, "total outstanding dues of micro enterprises and small enterprises") +
+              Q(bs, "total outstanding dues of creditors other than micro enterprises and small enterprises")),
+            f"=-({R('ap_msme','FY26')}+{R('ap_other','FY26')})", page=361)
+    q1_line("q1_twc", "Receivables + inventories - payables", f"={L('q1_ar')}+{L('q1_inv')}+{L('q1_ap')}",
+            None, bold=True, total=True, q_is_formula=True)
+    ws.cell(row=bk.rows["q1_twc"][1], column=5, value=f"=E{bk.rows['q1_ar'][1]}+E{bk.rows['q1_inv'][1]}+E{bk.rows['q1_ap'][1]}")
+    q1_line("q1_twc_pct", "  % of revenue (Q1 x 4 for the quarter)", f"={L('q1_twc')}/({L('q1_rev')}*4)",
+            f"=E{bk.rows['q1_twc'][1]}/E{bk.rows['q1_rev'][1]}", fmt=PCT, q_is_formula=True,
+            comment="Customer advances are left out here because the quarter's note isn't captured")
+    q1_line("q1_borrow", "Borrowings", Q(bs, "(i) Borrowings", 0) + Q(bs, "(i) Borrowings", 1),
+            f"={R('nc_borrow','FY26')}+{R('cur_borrow','FY26')}", page=361)
+    q1_line("q1_cash", "Less: cash and other bank balances",
+            -(Q(bs, "(ii) Cash and cash equivalents") + Q(bs, "(iii) Bank balances other than (ii) above")),
+            f"=-({R('cash','FY26')}+{R('other_bank','FY26')})", page=361)
+    q1_line("q1_nd", "Reported net debt", f"={L('q1_borrow')}+{L('q1_cash')}", f"={R('d_rep_nd','FY26')}",
+            bold=True, total=True, q_is_formula=True)
+    q1_line("q1_epcg", "Unfulfilled EPCG export obligation", Q1_FY27["q1_epcg_oblig"][3], f"={R('n_export_oblig','FY26')}",
+            page=Q1_FY27["q1_epcg_oblig"][2])
+
+    # the NWC tab was built first: point its sense-check row at the Q1 tab now
+    nwc_row = bk.rows["w_q1_pct"][1]
+    bk.wb["NWC"][f"F{nwc_row}"] = f"=Q1_FY27!D{bk.rows['q1_twc_pct'][1]}"
+
     # ---- Management questions ----
     ws = bk.sheet("Mgmt_Questions", "Questions for management",
                   "What an FDD team would ask before signing off. Each links to the tab with the numbers.",
                   widths=(5, 90, 22, 10, 10, 10, 10))
     qs = [
-        ("Of the Rs 381m FY26 grant income, how much was received in cash in FY26, and when is the Rs 591.5m MPIDC grant (Rs 139.8m booked, nothing received) expected?", "QoE_Bridge"),
+        ("Of the Rs 381m FY26 grant income, how much was received in cash? Rs 139.8m of MPIDC grant was booked with nothing received by March; Rs 84.5m arrived by June. When does the rest arrive?", "QoE_Bridge"),
         ("Is the PLI incentive performance-linked each year? What targets apply after FY26 and when does it end?", "QoE_Bridge"),
+        ("Other income was 56% of profit before tax in Q1 FY27 (40% in FY26). What will operating margin look like once grants taper?", "Q1_FY27"),
         ("How are prices to Brainbees set? Please share the supply agreement and a price comparison with unrelated customers.", "Related_Parties"),
         ("Why did sales to M/s K.A. Enterprises (director's firm) jump from Rs 86m to Rs 314m in FY26?", "Related_Parties"),
         ("Why did remuneration to Udit Alok Birla rise from Rs 11m to Rs 48m, and what is his role?", "Related_Parties"),
         ("What is the rent from Brainbees for, and will it continue after the IPO?", "QoE_Bridge"),
         ("Please give FY25 and FY26 monthly P&L and balance sheets for K.A. Enterprises (Hygiene) so we can build a full pro forma.", "Revenue"),
-        ("How will the Rs 4.47bn EPCG export obligation be met when exports are Rs 175m a year? Which figure is right: Rs 4,472.66m (table) or Rs 4,135.14m (text)?", "Net_Debt"),
-        ("Why is FY26 operating cash flow Rs 185m against reported EBITDA of Rs 1,928m? What drove the Rs 682m rise in other non-current assets?", "Cash_Conversion"),
+        ("How will the Rs 4.47bn EPCG export obligation be met when exports are Rs 175m a year? Rs 997m of duty and interest is at stake (RHP p57).", "Net_Debt"),
+        ("Between the DRHP and the RHP, FY26 operating cash flow moved from Rs 185m to Rs 749m because capital advances were reclassified to investing. What drove the change, and who signed it off?", "Cash_Conversion"),
+        ("The FY26 top-customer figure changed from Rs 4,599m (DRHP) to Rs 5,934m (RHP). Which customers are included now?", "Revenue"),
         ("Please give month-end working capital for 24 months so we can set a normal level.", "NWC"),
         ("Which receivables are over 6 months past due, from whom, and why is the provision only Rs 7.8m?", "NWC"),
         ("Will the Brainbees loans (Rs 950m at 8%) be repaid from IPO proceeds, and is the Rs 450m 'on demand' tranche likely to be called?", "Net_Debt"),
@@ -851,7 +1005,8 @@ def build():
     ws = cover
     rows = [
         ("Company", "Swara Baby Products Limited (diapers and baby hygiene; parent: Brainbees Solutions, FirstCry)"),
-        ("Source", f"Draft Red Herring Prospectus, July 2026: {DRHP_URL}"),
+        ("Source", f"Red Herring Prospectus, 26 November 2026: {SOURCE_URL}"),
+        ("Earlier draft", "Built first on the July 2026 DRHP; output/drhp_vs_rhp_comparison.txt lists every number the RHP changed"),
         ("Units", "Rs million unless stated (1 crore = 10 million). FY26 = 1 April 2025 to 31 March 2026"),
         ("Question", "How much of Swara's reported profit is real, repeatable operating profit?"),
         ("", ""),
@@ -869,10 +1024,10 @@ def build():
         ws.cell(row=r, column=1, value=a).font = F_BOLD if a and not a.startswith("  ") else F_BASE
         ws.cell(row=r, column=2, value=b).font = F_BASE
         r += 1
-    ws["A10"].font = Font(name=FONT, size=10, color="0000FF")
-    ws["A11"].font = Font(name=FONT, size=10, color="000000")
-    ws["A12"].font = Font(name=FONT, size=10, color="008000")
-    ws["A13"].fill = FILL_KEY
+    ws["A11"].font = Font(name=FONT, size=10, color="0000FF")
+    ws["A12"].font = Font(name=FONT, size=10, color="000000")
+    ws["A13"].font = Font(name=FONT, size=10, color="008000")
+    ws["A14"].fill = FILL_KEY
     for i, lab in enumerate(["Tab", "What it does"], start=1):
         c = ws.cell(row=r, column=i, value=lab); c.font = F_HEAD; c.fill = FILL_HEAD
     r += 1
@@ -887,7 +1042,8 @@ def build():
         ("NWC", "Working capital, days, receivable quality and a normalised level"),
         ("Net_Debt", "Borrowings, cash and debt-like items, with switches"),
         ("Cash_Conversion", "Does profit become cash? Capex and grant cash"),
-        ("Valuation", "Multiples at the IPO price on reported vs adjusted numbers; your peer set"),
+        ("Valuation", "Multiples at the IPO price on reported vs adjusted numbers, and a loose peer set"),
+        ("Q1_FY27", "The latest quarter (to 30 June 2026), added in the final prospectus"),
         ("Flags", "Automatic red-flag rules with thresholds you can change"),
         ("Mgmt_Questions", "What you would ask management before signing off"),
         ("Checks", "Tie-outs that prove the numbers are captured correctly"),
@@ -902,7 +1058,7 @@ def build():
 
     # order tabs
     order = ["Cover", "Dashboard", "QoE_Bridge", "PL_Summary", "Revenue", "Related_Parties", "NWC", "Net_Debt",
-             "Cash_Conversion", "Valuation", "Flags", "Mgmt_Questions", "Checks", "Src_PL", "Src_BS", "Src_CF", "Src_Notes"]
+             "Cash_Conversion", "Valuation", "Q1_FY27", "Flags", "Mgmt_Questions", "Checks", "Src_PL", "Src_BS", "Src_CF", "Src_Notes"]
     bk.wb._sheets = [bk.wb[n] for n in order]
     for n in ("Src_PL", "Src_BS", "Src_CF", "Src_Notes"):
         bk.wb[n].sheet_properties.tabColor = "9CA3AF"
