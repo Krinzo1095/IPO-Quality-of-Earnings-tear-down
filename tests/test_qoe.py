@@ -15,7 +15,7 @@ DATA = qoe.build()
 
 
 def test_reported_ebitda_matches_company_kpi():
-    # Company's EBITDA reconciliation, DRHP PDF page 440
+    # Company's EBITDA reconciliation, RHP PDF page 480
     assert DATA["summary"]["reported_ebitda"] == {"FY24": 1535.89, "FY25": 1627.19, "FY26": 1927.70}
 
 
@@ -29,11 +29,28 @@ def test_net_debt_matches_note_44():
 
 
 def test_adjusted_net_debt_matches_databook():
-    assert DATA["defaults"]["adjusted_net_debt"]["FY26"] == 4858.35
+    # Includes the group's Rs 734.49m EPCG duty at risk (RHP p57)
+    assert DATA["defaults"]["adjusted_net_debt"]["FY26"] == 5353.16
+
+
+def test_operating_cash_flow_is_the_restated_rhp_figure():
+    # The DRHP showed Rs 184.76m; the RHP moved capital advances to investing
+    assert DATA["cash"]["cfo"]["FY26"] == 748.71
+
+
+def test_cases_bracket_the_base_case():
+    c = {k: v["adjusted_ebitda"]["FY26"] for k, v in DATA["cases"].items()}
+    assert c["buyer"] == DATA["defaults"]["adjusted_ebitda"]["FY26"]
+    assert c["buyer"] < c["middle"] < c["seller"] < DATA["summary"]["reported_ebitda"]["FY26"]
+
+
+def test_q1_stub_ties_to_filed_profit():
+    q = DATA["stub"]
+    assert q["pbt"] == 212.71 and q["revenue"] == 3228.84
 
 
 def test_market_value_at_top_of_band():
-    # About Rs 3,211 crore per public IPO summaries
+    # Rs 3,211.56 crore: 289,329,792 post-issue shares x Rs 111
     assert round(DATA["defaults"]["valuation_high"]["market_value_m"]) == 32116
 
 

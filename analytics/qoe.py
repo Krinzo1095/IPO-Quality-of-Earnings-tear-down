@@ -15,14 +15,33 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "extractor"))
-from filing_notes import DRHP_URL, as_dict  # noqa: E402
+from filing_notes import Q1_FY27, SOURCE_URL, as_dict  # noqa: E402
 
 OUT = ROOT / "output"
 SITE_DATA = ROOT / "web" / "public" / "data" / "swara.json"
 YEARS = ["FY24", "FY25", "FY26"]
 
+# IPO inputs. Shares, fresh issue and OFS are from the RHP; the RHP leaves the
+# price blank ([●]), so the band and the final price come from the price-band
+# announcement and listing reports (issue priced at Rs 111, listed 9 Dec 2026).
 IPO = {"price_low": 105, "price_high": 111, "pre_issue_shares": 244_284_747,
-       "fresh_issue_m": 5000.0, "ofs_m": 3000.0, "tax_rate": 0.2517}
+       "fresh_issue_m": 5000.0, "ofs_m": 3000.0, "tax_rate": 0.25168,
+       "sources": {"pre_issue_shares": "RHP p90", "fresh_issue_m": "RHP cover page", "ofs_m": "RHP cover page",
+                   "tax_rate": "RHP p402 (Note 39) and p186: 22% + 10% surcharge + 4% cess under the concessional regime",
+                   "price": "Price band announcement (Nov 2026); issue priced at the top, Rs 111"}}
+
+# Three views of which adjustments to make. "buyer" is the base case used for
+# the headline: every non-operating item out. The others show how far a
+# reasonable person could disagree.
+CASES = {
+    "seller": {"label": "Light (seller's view)", "on": {"interest", "subsidy_interest", "one_offs"},
+               "why": "Only finance income, prior-period items and one-offs come out. Grants and rent stay in."},
+    "middle": {"label": "Middle", "on": {"interest", "subsidy_interest", "one_offs", "rent", "grant_unreceived", "grant_other"},
+               "why": "Also removes rent from the parent and capital grants, but keeps the PLI incentive as operating, since it is paid per unit produced."},
+    "buyer": {"label": "Strict (buyer's view, base case)", "on": {"interest", "subsidy_interest", "one_offs", "rent",
+                                                                 "grant_unreceived", "grant_other", "grant_pli"},
+              "why": "All other income out: adjusted EBITDA = operating EBITDA. This is the headline case."},
+}
 
 
 class Line(dict):
@@ -61,6 +80,12 @@ def line(df, label, nth=0):
     return Line({y: float(row[y]) for y in YEARS})
 
 
+def q1(df, label, nth=0):
+    """The Q1 FY27 (three months to 30 June 2026) value of one line."""
+    hit = df[df["line_item"].str.lower() == label.lower()]
+    return float(hit.iloc[nth]["Q1FY27"])
+
+
 def build():
     pl, bs, cf = (load_statement(n) for n in ("profit_and_loss", "balance_sheet", "cash_flow"))
     notes = as_dict()
@@ -84,43 +109,43 @@ def build():
     # ---------- QoE adjustments (negative = reduces EBITDA) ----------
     fy26_only = lambda v: Line({"FY24": 0.0, "FY25": 0.0, "FY26": v})
     adjustments = [
-        dict(key="interest", label="Interest income", type="Non-operating", on=True, page=365,
+        dict(key="interest", label="Interest income", type="Non-operating", on=True, page=398,
              values=-(N("n_int_fd") + N("n_int_secdep") + N("n_int_taxref") + N("n_int_rploan")),
              why="Finance income belongs below EBITDA, next to finance costs.",
              kid="Money the bank paid Swara for keeping cash there. Nice, but it isn't from selling diapers."),
-        dict(key="subsidy_interest", label="Interest on subsidy (earlier period)", type="Out of period", on=True, page=392,
+        dict(key="subsidy_interest", label="Interest on subsidy (earlier period)", type="Out of period", on=True, page=424,
              values=-N("n_int_subsidy"),
              why="Note 55 says the FY26 amount relates to the previous period.",
              kid="Last year's pocket money that arrived late. It shouldn't count as this year's earnings."),
-        dict(key="grant_unreceived", label="Grant booked with no cash received", type="Non-cash, at risk", on=True, page=392,
+        dict(key="grant_unreceived", label="Grant booked with no cash received", type="Non-cash, at risk", on=True, page=424,
              values=-N("n_grant_unreceived"),
-             why="₹14.0 Cr booked as income in FY26 though none of the ₹59.2 Cr sanction had been received.",
+             why="₹14.0 Cr booked as income in FY26 before any of the ₹59.2 Cr sanction had arrived. The RHP shows ₹8.5 Cr received by June 2026.",
              kid="Writing down a gift as 'received' when it hasn't arrived yet."),
-        dict(key="grant_pli", label="PLI incentive amortised", type="Government support", on=True, page=392,
+        dict(key="grant_pli", label="PLI incentive amortised", type="Government support", on=True, page=443,
              values=-N("n_grant_pli"),
-             why="Time-limited production incentive tied to targets. Some buyers keep it as operating; switch it off to do that.",
+             why="Time-limited production incentive tied to targets. The middle case keeps it as operating, since it is earned per unit produced.",
              kid="A reward from the government for making lots of diapers. It stops after a few years."),
-        dict(key="grant_other", label="Other government grant income", type="Government support", on=True, page=365,
+        dict(key="grant_other", label="Other government grant income", type="Government support", on=True, page=398,
              values=-(N("n_grant_income") - N("n_grant_unreceived") - N("n_grant_pli")),
              why="Mostly state capital subsidies spread over the life of the machines. Not cash from customers.",
              kid="Help from the state to buy machines, counted a little each year. Customers didn't pay it."),
-        dict(key="rent", label="Rental income from Brainbees", type="Non-core, related party", on=True, page=365,
+        dict(key="rent", label="Rental income from Brainbees", type="Non-core, related party", on=True, page=406,
              values=-N("n_rent_income"),
              why="Rent from the parent company is not part of making and selling diapers.",
              kid="Swara rented space to its own parent. That's rent, not lemonade sales."),
-        dict(key="fx", label="Foreign exchange gains and losses", type="Judgement", on=False, page=367,
+        dict(key="fx", label="Foreign exchange gains and losses", type="Judgement", on=False, page=400,
              values=-N("n_fx_gain") + N("n_fx_loss"),
              why="Off by default: about 40% of purchases are imported, so currency moves are part of the business.",
              kid="Prices change when you buy from other countries. Since Swara buys a lot abroad, we keep this in."),
-        dict(key="one_offs", label="Other one-off income", type="Non-recurring", on=True, page=365,
+        dict(key="one_offs", label="Other one-off income", type="Non-recurring", on=True, page=398,
              values=-(N("n_insurance") + N("n_written_back") + N("n_misc_income")),
              why="Insurance claims, write-backs and miscellaneous items that don't repeat.",
              kid="Coins found under the sofa. Nice, but don't expect them every year."),
-        dict(key="esop", label="Add back share-based pay", type="Non-cash", on=False, page=366,
+        dict(key="esop", label="Add back share-based pay", type="Non-cash", on=False, page=399,
              values=line(pl, "(ii) Share based payment expense"),
              why="Off by default to stay conservative: staff cost is real even if the parent pays it.",
              kid="Workers were paid partly in shares. It's still pay, so we leave it in."),
-        dict(key="proforma_ka", label="Pro forma: full year of K.A. Enterprises", type="Pro forma", on=False, page=388,
+        dict(key="proforma_ka", label="Pro forma: full year of K.A. Enterprises", type="Pro forma", on=False, page=420,
              values=fy26_only(N("n_ka_pf_pbt")["FY26"]),
              why="Off by default: the filing gives profit before tax, not EBITDA, so this is only a proxy.",
              kid="Swara bought another stand in December. This guesses what a full year together would look like."),
@@ -130,6 +155,11 @@ def build():
         if a["on"]:
             total_adj = total_adj + a["values"]
     adj_ebitda = rep_ebitda + total_adj
+    cases = {}
+    for ck, c in CASES.items():
+        t = sum((a["values"] for a in adjustments if a["key"] in c["on"]), zero())
+        cases[ck] = dict(label=c["label"], why=c["why"], on=sorted(c["on"]), adjusted_ebitda=(rep_ebitda + t).rounded())
+    assert cases["buyer"]["adjusted_ebitda"] == adj_ebitda.rounded(), "base case must equal the default switches"
     adj_pat = pat + total_adj * (1 - IPO["tax_rate"])
 
     # ---------- Net debt ----------
@@ -150,7 +180,10 @@ def build():
         dict(key="tax", label="Current tax payable", on=True, values=line(bs, "Current tax liability (net)"),
              why="Tax due to the government."),
         dict(key="epcg", label="EPCG customs duty at risk", on=True, values=fy26_only(N("n_epcg_duty")["FY26"]),
-             why="₹24.0 Cr of duty saved must be repaid if a ₹447 Cr export obligation isn't met. Exports are ₹17.5 Cr a year."),
+             why="₹73.4 Cr of customs duty becomes payable if a ₹447 Cr export obligation isn't met by FY28-FY32. Exports are ₹17.5 Cr a year. RHP risk-factor table, p57."),
+        dict(key="epcg_interest", label="EPCG interest if exports fall short", on=False,
+             values=fy26_only(N("n_epcg_interest")["FY26"]),
+             why="Off by default: a worst case. Another ₹26.3 Cr of interest on top of the duty (RHP p57)."),
         dict(key="grant_receivable", label="Less: grants receivable", on=False, values=-N("n_grant_receivable"),
              why="Only cash-like if the state actually pays."),
     ]
@@ -159,13 +192,31 @@ def build():
     # ---------- Working capital and cash ----------
     ar, inv = line(bs, "(i) Trade receivables"), line(bs, "Inventories")
     ap = line(bs, "total outstanding dues of micro enterprises and small enterprises") + \
-        line(bs, "total outstanding dues of creditors other than micro enterprises and small")
+        line(bs, "total outstanding dues of creditors other than micro enterprises and small enterprises")
     adv = N("n_rev_advance")
     nwc = ar + inv - ap - adv
     dso, dio, dpo = ar / rev * 365, inv / cogs * 365, ap / cogs * 365
     cfo = line(cf, "Net cash flows generated from operating activities (A)")
-    capex = line(cf, "Payment for property, plant and equipment, capital work in progress and intangible assets")
+    capex = line(cf, "Payment for property, plant and equipment, capital work in progress and intangible assets "
+                     "(including capital advances)")
     grants_cash = line(cf, "Receipt of government grant")
+
+    # ---------- Q1 FY27 stub period (three months to 30 June 2026, RHP only) ----------
+    q_rev = q1(pl, "Revenue from operations")
+    q_cogs = q1(pl, "Cost of materials consumed") + q1(pl, "Purchase of stock-in-trade") + \
+        q1(pl, "Changes in inventories of finished goods, stock-in-trade and work-in-progress")
+    q_op = q_rev - q_cogs - q1(pl, "(i) Employee benefit expense") - q1(pl, "(ii) Share based payment expense") - \
+        q1(pl, "Other expenses")
+    q_oi, q_pbt, q_pat = q1(pl, "Other income"), q1(pl, "Profit before tax"), q1(pl, "Profit for the year")
+    q_rep = q_op + q_oi
+    assert abs(q_rep - q1(pl, "Depreciation and amortisation expenses") - q1(pl, "Finance costs") - q_pbt) < 0.05
+    q_grant = Q1_FY27["q1_grant_income"][3]
+    stub = dict(label="Q1 FY27 (three months to 30 June 2026)", revenue=round(q_rev, 2), operating_ebitda=round(q_op, 2),
+                other_income=round(q_oi, 2), reported_ebitda=round(q_rep, 2), pbt=round(q_pbt, 2), pat=round(q_pat, 2),
+                grant_income=q_grant, cfo=round(q1(cf, "Net cash flows generated from operating activities (A)"), 2),
+                operating_margin=round(q_op / q_rev, 4), reported_margin=round(q_rep / q_rev, 4),
+                oi_share_pbt=round(q_oi / q_pbt, 4), grant_share_pbt=round(q_grant / q_pbt, 4),
+                epcg_obligation=Q1_FY27["q1_epcg_oblig"][3], mpidc_cash_received=Q1_FY27["q1_mpidc_received"][3])
 
     # ---------- Revenue and related parties ----------
     rp_sales = N("n_rp_brainbees_sales") + N("n_rp_ka_sales") + N("n_rp_fc_trading") + N("n_rp_fc_retail") + N("n_rp_kairos_sales")
@@ -219,7 +270,7 @@ def build():
 
     data = dict(
         meta=dict(company="Swara Baby Products Limited", parent="Brainbees Solutions (FirstCry)",
-                  source=DRHP_URL, units="Rs million", years=YEARS,
+                  source=SOURCE_URL, source_name="Red Herring Prospectus, 26 Nov 2026", units="Rs million", years=YEARS,
                   fy_note="FY26 = 1 April 2025 to 31 March 2026", ipo=IPO),
         summary=dict(revenue=rev.rounded(), cogs=cogs.rounded(), gross_margin=(rev - cogs).rounded(),
                      employee=emp.rounded(), other_expenses=oth.rounded(), operating_ebitda=op_ebitda.rounded(),
@@ -246,6 +297,8 @@ def build():
         defaults=dict(adjusted_ebitda=adj_ebitda.rounded(), adjusted_pat=adj_pat.rounded(), adjusted_net_debt=adj_nd.rounded(),
                       valuation_high=valuation(IPO["price_high"]), valuation_low=valuation(IPO["price_low"])),
         flags=flags,
+        cases=cases,
+        stub=stub,
         statements=dict(profit_and_loss=statement_rows(pl), balance_sheet=statement_rows(bs), cash_flow=statement_rows(cf)),
     )
     return data
