@@ -1,43 +1,43 @@
-statement,line_item,note,FY26,FY25,FY24,pdf_page
-balance_sheet,"Property, plant and equipment",5A,6333.1,5169.18,4339.09,330
-balance_sheet,Capital work-in-progress,5B,107.42,8.72,0.0,330
-balance_sheet,Right-of-use assets,7,410.84,422.8,211.14,330
-balance_sheet,Goodwill,5C,275.77,0.0,0.0,330
-balance_sheet,Other intangible assets,6,248.09,10.23,0.4,330
-balance_sheet,Others financial assets,8,574.29,266.57,286.58,330
-balance_sheet,Deferred tax assets (net),39,5.46,0.0,0.0,330
-balance_sheet,Income tax assets (net),9,0.04,18.49,12.77,330
-balance_sheet,Other non-current assets,10,916.38,234.66,280.24,330
-balance_sheet,Total non-current assets,,8871.39,6130.65,5130.22,330
-balance_sheet,Inventories,11,2350.98,2234.74,1795.85,330
-balance_sheet,(i) Trade receivables,12,1366.92,1049.1,557.14,330
-balance_sheet,(ii) Cash and cash equivalents,13,12.73,0.1,0.47,330
-balance_sheet,(iii) Bank balances other than (ii) above,14,29.99,100.31,0.3,330
-balance_sheet,(iv) Loans,15,0.63,0.21,0.1,330
-balance_sheet,(v) Other financial assets,16,511.72,185.55,160.2,330
-balance_sheet,Income tax assets (net),17,3.66,2.56,0.13,330
-balance_sheet,Other current assets,18,533.95,319.91,157.05,330
-balance_sheet,Total current assets,,4810.58,3892.48,2671.24,330
-balance_sheet,Total assets,,13681.97,10023.13,7801.46,330
-balance_sheet,Equity share capital,19,488.57,199.45,199.45,330
-balance_sheet,Instrument entirely equity in nature,19,0.0,128.48,128.48,330
-balance_sheet,Other equity,20,5043.58,3671.29,2865.63,330
-balance_sheet,Total equity,,5532.15,3999.22,3193.56,330
-balance_sheet,(i) Borrowings,21,2290.1,1612.96,1429.87,330
-balance_sheet,(ii) Lease liabilities,7,41.29,46.57,16.75,330
-balance_sheet,(iii) Other financial liabilities,22,0.0,36.73,0.0,330
-balance_sheet,Provisions,23,18.62,11.6,7.53,330
-balance_sheet,Deferred tax liabilities (net),39,268.28,175.47,126.74,330
-balance_sheet,Other non-current liabilities,24,1130.65,566.28,541.15,330
-balance_sheet,Total non-current liabilities,,3748.94,2449.61,2122.04,330
-balance_sheet,(i) Borrowings,25,2140.51,1935.28,1170.89,330
-balance_sheet,(ii) Lease liabilities,7,9.58,9.62,0.71,330
-balance_sheet,total outstanding dues of micro enterprises and small enterprises,,119.67,95.49,132.24,330
-balance_sheet,total outstanding dues of creditors other than micro enterprises and small,,1412.63,999.69,786.43,330
-balance_sheet,(iv) Other financial liabilities,27,214.05,197.83,248.86,330
-balance_sheet,Other current liabilities,28,495.9,326.57,117.8,330
-balance_sheet,Provisions,23,5.16,2.19,2.31,330
-balance_sheet,Current tax liability (net),29,3.38,7.63,26.62,330
-balance_sheet,Total current liabilities,,4400.88,3574.3,2485.86,330
-balance_sheet,Total liabilities,,8149.82,6023.91,4607.9,330
-balance_sheet,Total equity & liabilities,,13681.97,10023.13,7801.46,330
+statement,line_item,note,Q1FY27,FY26,FY25,FY24,pdf_page
+balance_sheet,"Property, plant and equipment",5A,6208.65,6333.1,5169.18,4339.09,361
+balance_sheet,Capital work-in-progress,5B,333.43,107.42,8.72,0.0,361
+balance_sheet,Right-of-use assets,7,407.36,410.84,422.8,211.14,361
+balance_sheet,Goodwill,5C,275.77,275.77,0.0,0.0,361
+balance_sheet,Other intangible assets,6,239.95,248.09,10.23,0.4,361
+balance_sheet,Others financial assets,8,581.69,574.29,266.57,286.58,361
+balance_sheet,Deferred tax assets (net),39,4.56,5.46,0.0,0.0,361
+balance_sheet,Income tax assets (net),9,3.46,0.04,18.49,12.77,361
+balance_sheet,Other non-current assets,10,1162.68,916.38,234.66,280.24,361
+balance_sheet,Total non-current assets,,9217.55,8871.39,6130.65,5130.22,361
+balance_sheet,Inventories,11,2904.46,2350.98,2234.74,1795.85,361
+balance_sheet,(i) Trade receivables,12,1190.82,1366.92,1049.1,557.14,361
+balance_sheet,(ii) Cash and cash equivalents,13,18.99,12.73,0.1,0.47,361
+balance_sheet,(iii) Bank balances other than (ii) above,14,33.66,29.99,100.31,0.3,361
+balance_sheet,(iv) Loans,15,0.59,0.63,0.21,0.1,361
+balance_sheet,(v) Other financial assets,16,432.23,511.72,185.55,160.2,361
+balance_sheet,Income tax assets (net),17,3.6,3.66,2.56,0.13,361
+balance_sheet,Other current assets,18,569.64,533.95,319.91,157.05,361
+balance_sheet,Total current assets,,5153.99,4810.58,3892.48,2671.24,361
+balance_sheet,Total assets,,14371.54,13681.97,10023.13,7801.46,361
+balance_sheet,Equity share capital,19,488.57,488.57,199.45,199.45,361
+balance_sheet,Instrument entirely equity in nature,19,0.0,0.0,128.48,128.48,361
+balance_sheet,Other equity,20,5216.17,5043.58,3671.29,2865.63,361
+balance_sheet,Total equity,,5704.74,5532.15,3999.22,3193.56,361
+balance_sheet,(i) Borrowings,21,2261.99,2290.1,1612.96,1395.19,361
+balance_sheet,(ii) Lease liabilities,7,39.41,41.29,46.57,16.75,361
+balance_sheet,(iii) Other financial liabilities,22,0.0,0.0,36.73,0.0,361
+balance_sheet,Provisions,23,19.35,16.7,10.84,6.88,361
+balance_sheet,Deferred tax liabilities (net),39,276.11,268.28,175.47,126.74,361
+balance_sheet,Other non-current liabilities,24,1120.48,1130.65,566.28,541.15,361
+balance_sheet,Total non-current liabilities,,3717.34,3747.02,2448.85,2086.71,361
+balance_sheet,(i) Borrowings,25,2176.38,2140.51,1935.28,1205.57,361
+balance_sheet,(ii) Lease liabilities,7,9.64,9.58,9.62,0.71,361
+balance_sheet,total outstanding dues of micro enterprises and small enterprises,,89.72,119.67,95.49,132.24,361
+balance_sheet,total outstanding dues of creditors other than micro enterprises and small enterprises,,2073.84,1412.63,999.69,786.43,361
+balance_sheet,(iv) Other financial liabilities,27,213.7,214.05,197.83,248.86,361
+balance_sheet,Other current liabilities,28,371.24,495.9,326.57,117.8,361
+balance_sheet,Provisions,23,8.43,7.08,2.95,2.96,361
+balance_sheet,Current tax liability (net),29,6.51,3.38,7.63,26.62,361
+balance_sheet,Total current liabilities,,4949.46,4402.8,3575.06,2521.19,361
+balance_sheet,Total liabilities,,8666.8,8149.82,6023.91,4607.9,361
+balance_sheet,Total equity & liabilities,,14371.54,13681.97,10023.13,7801.46,361

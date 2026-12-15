@@ -1,25 +1,25 @@
-statement,line_item,note,FY26,FY25,FY24,pdf_page
-profit_and_loss,Revenue from operations,30,11639.0,9429.76,7499.6,331
-profit_and_loss,Other income,31,485.42,166.89,166.46,331
-profit_and_loss,Total income,,12124.42,9596.65,7666.06,331
-profit_and_loss,Cost of materials consumed,32,8096.22,6239.78,5100.93,331
-profit_and_loss,Purchase of stock-in-trade,33,46.87,27.31,66.4,331
-profit_and_loss,"Changes in inventories of finished goods, stock-in-trade and work-in-progress",34,-72.44,-65.52,-90.03,331
-profit_and_loss,(i) Employee benefit expense,35A,472.52,317.97,235.48,331
-profit_and_loss,(ii) Share based payment expense,35B,3.42,0.0,0.0,331
-profit_and_loss,Finance costs,36,197.1,230.57,110.78,331
-profit_and_loss,Depreciation and amortisation expenses,37,510.4,376.13,238.38,331
-profit_and_loss,Other expenses,38,1650.13,1449.92,817.39,331
-profit_and_loss,Total expenses,,10904.22,8576.16,6479.33,331
-profit_and_loss,Profit before tax,,1220.2,1020.49,1186.73,331
-profit_and_loss,Current tax,39,172.82,165.57,195.81,331
-profit_and_loss,Short/(excess) provision for tax pertaining to earlier years,39,1.13,-0.81,1.01,331
-profit_and_loss,Deferred tax charge,39,90.36,49.0,50.2,331
-profit_and_loss,Total tax expense,,264.31,213.76,247.02,331
-profit_and_loss,Profit for the year,,955.89,806.73,939.71,331
-profit_and_loss,Re-measurement of post-employment benefit obligations,,-1.33,-1.33,-0.21,331
-profit_and_loss,Income tax relating to items that will not be reclassified to profit or loss,,0.33,0.26,0.04,331
-profit_and_loss,"Other comprehensive income/(loss) for the year, net of tax",,-1.0,-1.07,-0.17,331
-profit_and_loss,Total comprehensive income for the year,,954.89,805.66,939.54,331
-profit_and_loss,Basic earnings per share,40,4.24,3.69,4.35,331
-profit_and_loss,Diluted earnings per share,40,4.24,3.69,4.35,331
+statement,line_item,note,Q1FY27,FY26,FY25,FY24,pdf_page
+profit_and_loss,Revenue from operations,30,3228.84,11639.0,9429.76,7499.6,362
+profit_and_loss,Other income,31,119.45,485.42,166.89,166.46,362
+profit_and_loss,Total income,,3348.29,12124.42,9596.65,7666.06,362
+profit_and_loss,Cost of materials consumed,32,2305.53,8096.22,6239.78,5100.93,362
+profit_and_loss,Purchase of stock-in-trade,33,153.53,46.87,27.31,66.4,362
+profit_and_loss,"Changes in inventories of finished goods, stock-in-trade and work-in-progress",34,-142.75,-72.44,-65.52,-90.03,362
+profit_and_loss,(i) Employee benefit expense,35A,131.89,472.52,317.97,235.48,362
+profit_and_loss,(ii) Share based payment expense,35B,6.77,3.42,0.0,0.0,362
+profit_and_loss,Finance costs,36,55.73,197.1,230.57,110.78,362
+profit_and_loss,Depreciation and amortisation expenses,37,156.57,510.4,376.13,238.38,362
+profit_and_loss,Other expenses,38,468.31,1650.13,1449.92,817.39,362
+profit_and_loss,Total expenses,,3135.58,10904.22,8576.16,6479.33,362
+profit_and_loss,Profit before tax,,212.71,1220.2,1020.49,1186.73,362
+profit_and_loss,Current tax,39,37.94,172.82,165.57,195.81,362
+profit_and_loss,Short/(excess) provision for tax pertaining to earlier years,39,0.0,1.13,-0.81,1.01,362
+profit_and_loss,Deferred tax charge,39,8.7,90.36,49.0,50.2,362
+profit_and_loss,Total tax expense,,46.64,264.31,213.76,247.02,362
+profit_and_loss,Profit for the year,,166.07,955.89,806.73,939.71,362
+profit_and_loss,Re-measurement of post-employment benefit obligations,,-0.22,-1.33,-1.33,-0.21,362
+profit_and_loss,Income tax relating to items that will not be reclassified to profit or loss,,-0.03,0.33,0.26,0.04,362
+profit_and_loss,"Other comprehensive loss for the year, net of tax",,-0.25,-1.0,-1.07,-0.17,362
+profit_and_loss,Total comprehensive income for the year,,165.82,954.89,805.66,939.54,362
+profit_and_loss,Basic earnings per share,40,0.68,4.24,3.69,4.35,362
+profit_and_loss,Diluted earnings per share,40,0.67,4.24,3.69,4.35,362

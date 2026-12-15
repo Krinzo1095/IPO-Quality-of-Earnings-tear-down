@@ -1,0 +1,47 @@
+balance_sheet    pdf page 361: 42 lines
+profit_and_loss  pdf page 362: 24 lines
+cash_flow        pdf page 363: 58 lines
+Tie-out checks:
+  PASS  Balance sheet: assets = equity + liabilities
+  PASS  Balance sheet: equity + liabilities add up
+  PASS  P&L: total income - total expenses = profit before tax
+  PASS  P&L: profit before tax - tax = profit for the year
+  PASS  Cash flow: closing cash = balance sheet cash
+  PASS  Cash flow: starts from the P&L's profit before tax
+Comparing FY24-FY26 with output:
+     (i) Borrowings: FY24 1,429.87 -> 1,395.19
+     Provisions: FY26 18.62 -> 16.70, FY25 11.60 -> 10.84, FY24 7.53 -> 6.88
+     Total non-current liabilities: FY26 3,748.94 -> 3,747.02, FY25 2,449.61 -> 2,448.85, FY24 2,122.04 -> 2,086.71
+     (i) Borrowings: FY24 1,170.89 -> 1,205.57
+     label changed: 'total outstanding dues of creditors other than micro enterprises and small' -> 'total outstanding dues of creditors other than micro enterprises and small enterprises'
+     Provisions: FY26 5.16 -> 7.08, FY25 2.19 -> 2.95, FY24 2.31 -> 2.96
+     Total current liabilities: FY26 4,400.88 -> 4,402.80, FY25 3,574.30 -> 3,575.06, FY24 2,485.86 -> 2,521.19
+  balance_sheet    42 lines, 6 changed
+     label changed: 'Other comprehensive income/(loss) for the year, net of tax' -> 'Other comprehensive loss for the year, net of tax'
+  profit_and_loss  24 lines, 0 changed
+     Interest income on fixed deposits designated as amortized cost (refer note 31): FY24 -4.21 -> -2.36
+     label changed: 'Allowance for doubtful debts (refer note 38)' -> 'Allowance for expected credit loss (refer note 38)'
+     Operating profit before working capital changes: FY24 1,396.13 -> 1,397.98
+     label changed: 'Increase in inventories' -> '(Increase)/decrease in inventories'
+     label changed: 'Increase in trade receivables' -> 'Decrease/increase in trade receivables'
+     label changed: 'Increase in other current assets' -> '(Increase) in other current assets'
+     (Increase)/decrease in other non current assets: FY26 -681.72 -> -117.77, FY25 45.58 -> 33.49, FY24 85.64 -> 132.78
+     label changed: 'Increase/(decrease) in other current liabilities' -> '(Decrease)/increase in other current liabilities'
+     Cash generated from operating activities: FY26 345.52 -> 909.47, FY25 805.55 -> 793.46, FY24 724.78 -> 773.77
+     Net cash flows generated from operating activities (A): FY26 184.76 -> 748.71, FY25 613.64 -> 601.55, FY24 523.75 -> 572.74
+     label changed: 'Payment for property, plant and equipment, capital work in progress and intangible assets' -> 'Payment for property, plant and equipment, capital work in progress and intangible assets (including capital advances)'
+     Payment for property, plant and equipment, capital work in progress and intangible assets (including capital advances): FY26 -1,569.72 -> -2,133.67, FY25 -1,422.78 -> -1,410.69, FY24 -2,283.98 -> -2,331.12
+     Interest received: FY24 6.06 -> 4.21
+     label changed: 'Loan (repaid)/given during the year (net)' -> 'Loan given/(repaid) (net)'
+     Net cash flow used in investing activities (B): FY26 -697.86 -> -1,261.81, FY25 -1,327.55 -> -1,315.46, FY24 -1,699.80 -> -1,748.79
+     label changed: 'Repayment/proceeds from short term borrowings (net)' -> 'Proceeds /(repayment) from short term borrowings (net)'
+     label changed: 'Repayment from long term borrowings' -> 'Repayment of long term borrowings'
+     label changed: 'Net cash flow generated from financing activities (C)' -> 'Net cash flow (used in)/generated from financing activities (C)'
+     label changed: 'Net increase/decrease in cash and cash equivalents (A+B+C)' -> 'Net increase/(decrease) in cash and cash equivalents (A+B+C)'
+     label changed: 'Total cash and cash equivalent' -> 'Total cash and cash equivalents'
+     Non-current borrowings: FY25 1,429.87 -> 1,395.19
+     Interest accrued but not due on borrowings: FY25 6.94 -> 41.62
+     Non-current borrowings: FY24 1,429.87 -> 1,395.19
+     Interest accrued but not due on borrowings: FY24 6.94 -> 41.62
+  cash_flow        58 lines, 12 changed
+  DIFFERENCES FOUND (see above)
