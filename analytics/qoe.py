@@ -94,7 +94,7 @@ def build():
              kid="Last year's pocket money that arrived late. It shouldn't count as this year's earnings."),
         dict(key="grant_unreceived", label="Grant booked with no cash received", type="Non-cash, at risk", on=True, page=392,
              values=-N("n_grant_unreceived"),
-             why="Rs 139.8m booked as income in FY26 though no amount of the Rs 591.5m sanction had been received.",
+             why="₹14.0 Cr booked as income in FY26 though none of the ₹59.2 Cr sanction had been received.",
              kid="Writing down a gift as 'received' when it hasn't arrived yet."),
         dict(key="grant_pli", label="PLI incentive amortised", type="Government support", on=True, page=392,
              values=-N("n_grant_pli"),
@@ -150,7 +150,7 @@ def build():
         dict(key="tax", label="Current tax payable", on=True, values=line(bs, "Current tax liability (net)"),
              why="Tax due to the government."),
         dict(key="epcg", label="EPCG customs duty at risk", on=True, values=fy26_only(N("n_epcg_duty")["FY26"]),
-             why="Rs 239.7m duty saved must be repaid if a Rs 4.5bn export obligation isn't met. Exports are Rs 175m a year."),
+             why="₹24.0 Cr of duty saved must be repaid if a ₹447 Cr export obligation isn't met. Exports are ₹17.5 Cr a year."),
         dict(key="grant_receivable", label="Less: grants receivable", on=False, values=-N("n_grant_receivable"),
              why="Only cash-like if the state actually pays."),
     ]
