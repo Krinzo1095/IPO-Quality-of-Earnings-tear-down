@@ -11,8 +11,9 @@ A financial due diligence (FDD) style quality-of-earnings review, built only fro
 ![Python](https://img.shields.io/badge/Python-3.12-1e5b4f)
 ![Excel](https://img.shields.io/badge/Excel-518_live_formulas-1e5b4f)
 ![React](https://img.shields.io/badge/React_19-TypeScript-1e5b4f)
+[![Vercel](https://img.shields.io/badge/Live-ipo--qoe.vercel.app-1e5b4f?logo=vercel)](https://ipo-qoe.vercel.app/)
 
-**[Open the live dashboard →](https://krinzo1095.github.io/IPO-Quality-of-Earnings-tear-down/)**
+**[Open the live dashboard →](https://ipo-qoe.vercel.app/)**  ·  [mirror on GitHub Pages](https://krinzo1095.github.io/IPO-Quality-of-Earnings-tear-down/)
 
 <img src="docs/dashboard.png" alt="Dashboard: reported vs adjusted EBITDA bridge with adjustment toggles" width="900">
 
